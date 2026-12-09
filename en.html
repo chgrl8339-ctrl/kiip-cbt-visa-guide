@@ -46,6 +46,18 @@ main{max-width:960px;margin:0 auto;padding:14px 12px 8px}
 .facts .f{background:#fff;border:1px solid var(--border);border-radius:14px;padding:11px 6px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05)}
 .facts .f b{display:block;font-size:clamp(15px,4vw,19px);font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.25}
 .facts .f span{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.3}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 13px;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 7px;box-shadow:0 7px 12px -10px rgba(15,23,42,.35)}
+.tabs .tab{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:8px 5px 9px;color:var(--navy);box-shadow:0 3px 12px rgba(15,23,42,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .1s;min-height:56px}
+.tabs .tab .tn{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e2e8f0;color:#334155;font-size:11.5px;font-weight:800;line-height:1;flex:0 0 auto}
+.tabs .tab .tl{font-size:12.2px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all;text-align:center}
+.tabs .tab:hover{border-color:#94a3b8}
+.tabs .tab:active{transform:translateY(1px)}
+.tabs .tab:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.tabs .tab.on{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(11,19,43,.24)}
+.tabs .tab.on .tn{background:var(--gold);color:var(--navy)}
+.tabs .tab.on .tl{color:var(--gold)}
+@media(min-width:620px){.tabs .tab{flex-direction:row;gap:8px;min-height:0;padding:11px 10px}.tabs .tab .tl{font-size:14px}}
+.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px 15px 17px;margin-bottom:13px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
 .card h2{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:16.5px;font-weight:800;line-height:1.4}
 .card h2 .n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -131,6 +143,13 @@ footer b{color:#334155}
     <div class="f"><b>2 years</b><span>Placement score validity</span></div>
   </div>
 
+  <nav class="tabs" role="tablist" aria-label="Visa, test and fee tabs">
+    <button type="button" class="tab on" role="tab" id="tabbtn-1" aria-controls="tab-1" aria-selected="true" data-tab="1"><span class="tn">1</span><span class="tl">Visa &amp; points</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-2" aria-controls="tab-2" aria-selected="false" tabindex="-1" data-tab="2"><span class="tn">2</span><span class="tl">3 tests</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-3" aria-controls="tab-3" aria-selected="false" tabindex="-1" data-tab="3"><span class="tn">3</span><span class="tl">Q&amp;A &amp; fee</span></button>
+  </nav>
+
+  <section class="panel" id="tab-1" role="tabpanel" aria-labelledby="tabbtn-1" data-panel="1">
   <section class="split"><h2><span class="ic">!</span>Start here — score or completed level?</h2>
     <div class="two">
       <div class="box a"><b>Only the placement score counts</b><i>Score accepted</i><span>F-4 · F-2-R · F-2-99 — the placement score (or the level it assigns) alone meets the requirement.</span></div>
@@ -139,19 +158,23 @@ footer b{color:#334155}
     <p>A placement score is valid for 2 years. A completed level, once recognised, has no expiry. If you only sit the test and never attend class, you get 0 points for F-2-7.</p>
   </section>
 
-  <section class="card"><h2><span class="n">1</span>The three CBT tests — what each one gives you</h2>
+  <section class="card"><h2><span class="n">1</span>Check by your visa</h2>
+    <p>Tap a visa to see only the score and completion rules that apply to it. Tap All to see everything.</p>
+    <div class="filters"><button class="on" data-f="all">All</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
+    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Job-seeking visa (points system)</b><span class="need bo">Score + completion</span></div><ul><li class="">60 or more of 190 points (80+ for nationals of the 21 listed countries)</li><li class="">Placement 41+ (level 2 completed): +5 points</li><li class="">61+ (level 3): +10 points</li><li class="">81+ or a mid-term pass (level 4): +15 points</li><li class="">Final pass · level 5 completed: +20 points</li><li class="">Graduates of a Korean university within 3 years with strong Korean: a mid-term pass or placement 81+ (level 5) waives the points system and the financial-capacity documents</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Skilled worker (E-7-4 · E-7-4R)</b><span class="need cm">Level completed</span></div><ul><li class="">At least 50 Korean-language points out of 300 are mandatory</li><li class="">Placement 41–60 (level 2 completed): 50 points</li><li class="">61–80 (level 3): 80 points</li><li class="">81+ (level 4 completed · mid-term pass): 120 points — the maximum</li><li class="">Level 1 completed counts as showing study effort when you extend</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Outstanding talent (points system)</b><span class="need cm">Level completed</span></div><ul><li class="">80 or more of 170 points</li><li class="warn">⚠️ Placement scores are NOT accepted — only completed levels</li><li class="">Level 1: 3 · level 2: 5 · level 3: 10 · level 4: 15 points</li><li class="">Level 5: 20 points + a separate 10 bonus = up to 30 points</li><li class="">A mid-term pass equals level 4 completed, 15 points</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Regional outstanding talent</b><span class="need bo">Score + completion</span></div><ul><li class="">Requirements eased on 3 Aug 2026</li><li class="">Placement level 4 or above (61+)</li><li class="">Or level 3 or above completed</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Long-term resident status</b><span class="need bo">Score + completion</span></div><ul><li class="">Placement score 81+</li><li class="">Or level 4 or above completed</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Overseas Korean</b><span class="need bo">Score + completion</span></div><ul><li class="">Placement 21+ or level 1 or above completed</li><li class="">Grants up to 3 years</li><li class="">The requirement is announced to rise to level 2 in 2027 and level 3 in 2029</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Marriage immigrant</b><span class="need cm">Level completed</span></div><ul><li class="">Level 2 or above completed (within 2 years)</li><li class="">There is no rule that accepts the placement score alone</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Student part-time work (associate degree, bachelor years 1–2)</b><span class="need cm">Level completed</span></div><ul><li class="">Level 3 or above completed</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Tech startup (points system)</b><span class="need cm">Level completed</span></div><ul><li class="">Level 3 or above completed</li><li class="">+10 points in the points system</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Parent of a long-term resident child</b><span class="need cm">Level completed</span></div><ul><li class="">One of the two mandatory courses for parents covered by the child education-right relief</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>Permanent residence</b><span class="need cm">Level completed</span></div><ul><li class="">Level 5 basic course (70 hours) completed</li><li class="">Or a pass with 60+ on the final test</li><li class="">With placement 85+ you may sit the final test without classes (PBT only)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Naturalization</b><span class="need cm">Level completed</span></div><ul><li class="">All of level 5 completed (basic 70 + advanced 30 = 100 hours)</li><li class="">Pass the naturalization final test (CBT allowed)</li><li class="">A pass exempts you from the naturalization interview</li></ul></div></div>
+  </section>
+  </section>
+
+  <section class="panel" id="tab-2" role="tabpanel" aria-labelledby="tabbtn-2" data-panel="2" hidden>
+  <section class="card"><h2><span class="n">2</span>The three CBT tests — what each one gives you</h2>
     <p>KIIP has three tests with different purposes. Each costs 38,000 won and registration is on kiiptest.org.</p>
     <div class="evs"><div class="ev e1"><div class="evh"><span class="tag">Placement</span><b>Assigns your level</b><span class="fee">38,000</span></div><ul class="ticks"><li>A score of 0–100 places you in level 0–5.</li><li>The score is valid for 2 years.</li><li>With 85 or more you may sit the final test for permanent residence within 2 years without taking classes.</li><li>81 or more places you in level 5.</li></ul></div><div class="ev e2"><div class="evh"><span class="tag">Mid-term</span><b>Recognises level 4 completion</b><span class="fee">38,000</span></div><ul class="ticks"><li>You sit it after completing level 4.</li><li>60 or more is accepted as completing level 4.</li><li>This recognition has no expiry.</li><li>The CBT runs on Mondays and Fridays during the last 4 weeks of the semester.</li></ul></div><div class="ev e3"><div class="evh"><span class="tag">Final</span><b>After level 5</b><span class="fee">38,000</span></div><ul class="ticks"><li>You sit it after finishing level 5; 60 or more is a pass.</li><li>For permanent residence it is paper-based (PBT) only.</li><li>For naturalization you may take either PBT or CBT.</li><li>A pass exempts you from the basic-knowledge requirement for residence or the naturalization interview.</li></ul></div></div>
     <table><thead><tr><th>Placement score</th><th>Level assigned</th><th>What this score allows</th></tr></thead><tbody><tr><td class="sc">0–2</td><td class="lv">Level 0</td><td>Below 3 in the speaking part puts you in level 0</td></tr><tr><td class="sc">3–20</td><td class="lv">Level 1</td><td>F-4 needs 21 or more</td></tr><tr><td class="sc">21–40</td><td class="lv">Level 2</td><td>F-4 requirement · F-6 needs level 2 completed</td></tr><tr><td class="sc">41–60</td><td class="lv">Level 3</td><td>D-10-1 +5 points · E-7-4 50 points · F-2-R level rule</td></tr><tr><td class="sc">61–80</td><td class="lv">Level 4</td><td>D-10-1 +10 points · E-7-4 80 points · F-2-R placement</td></tr><tr><td class="sc">81–100</td><td class="lv">Level 5</td><td>F-2-99 · E-7-4 120 points · D-10-1 +15 points</td></tr></tbody></table>
     <p class="note">The placement score is valid for 2 years, and the score alone is enough for F-4 (21+) · F-2-R (61+) · F-2-99 (81+).</p>
   </section>
-
-  <section class="card"><h2><span class="n">2</span>Check by your visa</h2>
-    <p>Tap a visa to see only the score and completion rules that apply to it. Tap All to see everything.</p>
-    <div class="filters"><button class="on" data-f="all">All</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
-    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Job-seeking visa (points system)</b><span class="need bo">Score + completion</span></div><ul><li class="">60 or more of 190 points (80+ for nationals of the 21 listed countries)</li><li class="">Placement 41+ (level 2 completed): +5 points</li><li class="">61+ (level 3): +10 points</li><li class="">81+ or a mid-term pass (level 4): +15 points</li><li class="">Final pass · level 5 completed: +20 points</li><li class="">Graduates of a Korean university within 3 years with strong Korean: a mid-term pass or placement 81+ (level 5) waives the points system and the financial-capacity documents</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Skilled worker (E-7-4 · E-7-4R)</b><span class="need cm">Level completed</span></div><ul><li class="">At least 50 Korean-language points out of 300 are mandatory</li><li class="">Placement 41–60 (level 2 completed): 50 points</li><li class="">61–80 (level 3): 80 points</li><li class="">81+ (level 4 completed · mid-term pass): 120 points — the maximum</li><li class="">Level 1 completed counts as showing study effort when you extend</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Outstanding talent (points system)</b><span class="need cm">Level completed</span></div><ul><li class="">80 or more of 170 points</li><li class="warn">⚠️ Placement scores are NOT accepted — only completed levels</li><li class="">Level 1: 3 · level 2: 5 · level 3: 10 · level 4: 15 points</li><li class="">Level 5: 20 points + a separate 10 bonus = up to 30 points</li><li class="">A mid-term pass equals level 4 completed, 15 points</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Regional outstanding talent</b><span class="need bo">Score + completion</span></div><ul><li class="">Requirements eased on 3 Aug 2026</li><li class="">Placement level 4 or above (61+)</li><li class="">Or level 3 or above completed</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Long-term resident status</b><span class="need bo">Score + completion</span></div><ul><li class="">Placement score 81+</li><li class="">Or level 4 or above completed</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Overseas Korean</b><span class="need bo">Score + completion</span></div><ul><li class="">Placement 21+ or level 1 or above completed</li><li class="">Grants up to 3 years</li><li class="">The requirement is announced to rise to level 2 in 2027 and level 3 in 2029</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Marriage immigrant</b><span class="need cm">Level completed</span></div><ul><li class="">Level 2 or above completed (within 2 years)</li><li class="">There is no rule that accepts the placement score alone</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Student part-time work (associate degree, bachelor years 1–2)</b><span class="need cm">Level completed</span></div><ul><li class="">Level 3 or above completed</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Tech startup (points system)</b><span class="need cm">Level completed</span></div><ul><li class="">Level 3 or above completed</li><li class="">+10 points in the points system</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Parent of a long-term resident child</b><span class="need cm">Level completed</span></div><ul><li class="">One of the two mandatory courses for parents covered by the child education-right relief</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>Permanent residence</b><span class="need cm">Level completed</span></div><ul><li class="">Level 5 basic course (70 hours) completed</li><li class="">Or a pass with 60+ on the final test</li><li class="">With placement 85+ you may sit the final test without classes (PBT only)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Naturalization</b><span class="need cm">Level completed</span></div><ul><li class="">All of level 5 completed (basic 70 + advanced 30 = 100 hours)</li><li class="">Pass the naturalization final test (CBT allowed)</li><li class="">A pass exempts you from the naturalization interview</li></ul></div></div>
   </section>
 
+  <section class="panel" id="tab-3" role="tabpanel" aria-labelledby="tabbtn-3" data-panel="3" hidden>
   <section class="card"><h2><span class="n">3</span>Four common mix-ups</h2><details><summary>I scored 81 on the placement — do I get 30 points for F-2-7?</summary><p>No. F-2-7 does not accept the score, only a completed level. If you never attended class it is 0 points. 81 only places you in level 5.</p></details><details><summary>What does a mid-term pass count for?</summary><p>It counts as level 4 completed: 120 Korean points for E-7-4, 15 points for F-2-7, and +15 points for D-10-1.</p></details><details><summary>What if I sit the test but never take classes?</summary><p>It works for visas that accept the score (F-4 · F-2-R · F-2-99). For F-2-7 · F-6 · D-2 · D-8-4 · E-7-4 it is not counted without a completion record.</p></details><details><summary>What if my placement score is older than 2 years?</summary><p>You must sit it again. A level you have already completed does not expire.</p></details></section>
 
   <section class="card"><h2><span class="n">4</span>Fee and registration</h2>
@@ -160,6 +183,7 @@ footer b{color:#334155}
   </section>
 
   <section class="card"><h2><span class="n">5</span>Points to watch</h2><ul class="ticks"><li>F-2-7 does not accept placement scores. You need a record that the level was completed.</li><li>A mid-term pass means level 4 completed. E-7-4, where the top score matters, needs level 4 completed (or a placement score of 81+).</li><li>The final test for permanent residence is paper-based (PBT) only — you cannot take it by CBT.</li><li>Naturalization requires all of level 5 (70 + 30 = 100 hours) completed; the naturalization final test can be taken by CBT.</li><li>The F-4 requirement is set to rise to level 2 in 2027 and level 3 in 2029.</li><li>Completed levels do not expire, but a placement score must be retaken after 2 years.</li></ul></section>
+  </section>
 </main>
 <section class="promo"><a href="https://m.me/61596826095438" target="_blank" rel="noopener">
   <span class="pt">Ask on Messenger which score and level your visa needs</span>
@@ -167,6 +191,35 @@ footer b{color:#334155}
 </a></section>
 <footer><b>Korea Law &amp; Immigration · 10 languages</b><br>Source: Ministry of Justice notice and the November 2026 Hi Korea manual.</footer>
 <script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs .tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var bar=document.querySelector('.tabs');
+  function show(id){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i].getAttribute('data-tab')===id;
+      tabs[i].classList.toggle('on',on);
+      tabs[i].setAttribute('aria-selected',on?'true':'false');
+      tabs[i].tabIndex=on?0:-1;
+    }
+    for(var j=0;j<panels.length;j++){
+      var vis=panels[j].getAttribute('data-panel')===id;
+      panels[j].hidden=!vis;
+    }
+    if(bar&&bar.getBoundingClientRect().top<0){window.scrollTo(0,bar.getBoundingClientRect().top+window.pageYOffset-6);}
+  }
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){show(this.getAttribute('data-tab'));});
+    tabs[i].addEventListener('keydown',function(e){
+      var k=e.key,idx=tabs.indexOf(this),next=null;
+      if(k==='ArrowRight'||k==='ArrowDown'){next=tabs[(idx+1)%tabs.length];}
+      else if(k==='ArrowLeft'||k==='ArrowUp'){next=tabs[(idx-1+tabs.length)%tabs.length];}
+      else if(k==='Home'){next=tabs[0];}
+      else if(k==='End'){next=tabs[tabs.length-1];}
+      if(next){e.preventDefault();next.focus();show(next.getAttribute('data-tab'));}
+    });
+  }
+})();
 (function(){
   var btns=document.querySelectorAll('.filters button');
   var cards=document.querySelectorAll('.vz');

@@ -46,6 +46,18 @@ main{max-width:960px;margin:0 auto;padding:14px 12px 8px}
 .facts .f{background:#fff;border:1px solid var(--border);border-radius:14px;padding:11px 6px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05)}
 .facts .f b{display:block;font-size:clamp(15px,4vw,19px);font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.25}
 .facts .f span{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.3}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 13px;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 7px;box-shadow:0 7px 12px -10px rgba(15,23,42,.35)}
+.tabs .tab{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:8px 5px 9px;color:var(--navy);box-shadow:0 3px 12px rgba(15,23,42,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .1s;min-height:56px}
+.tabs .tab .tn{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e2e8f0;color:#334155;font-size:11.5px;font-weight:800;line-height:1;flex:0 0 auto}
+.tabs .tab .tl{font-size:12.2px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all;text-align:center}
+.tabs .tab:hover{border-color:#94a3b8}
+.tabs .tab:active{transform:translateY(1px)}
+.tabs .tab:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.tabs .tab.on{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(11,19,43,.24)}
+.tabs .tab.on .tn{background:var(--gold);color:var(--navy)}
+.tabs .tab.on .tl{color:var(--gold)}
+@media(min-width:620px){.tabs .tab{flex-direction:row;gap:8px;min-height:0;padding:11px 10px}.tabs .tab .tl{font-size:14px}}
+.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px 15px 17px;margin-bottom:13px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
 .card h2{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:16.5px;font-weight:800;line-height:1.4}
 .card h2 .n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -131,6 +143,13 @@ footer b{color:#334155}
     <div class="f"><b>2 жил</b><span>Урьдчилсан онооны хугацаа</span></div>
   </div>
 
+  <nav class="tabs" role="tablist" aria-label="Виз, шалгалт, асуултын таб">
+    <button type="button" class="tab on" role="tab" id="tabbtn-1" aria-controls="tab-1" aria-selected="true" data-tab="1"><span class="tn">1</span><span class="tl">Виз ба оноо</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-2" aria-controls="tab-2" aria-selected="false" tabindex="-1" data-tab="2"><span class="tn">2</span><span class="tl">Шалгалт 3 төрөл</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-3" aria-controls="tab-3" aria-selected="false" tabindex="-1" data-tab="3"><span class="tn">3</span><span class="tl">Асуулт · хураамж</span></button>
+  </nav>
+
+  <section class="panel" id="tab-1" role="tabpanel" aria-labelledby="tabbtn-1" data-panel="1">
   <section class="split"><h2><span class="ic">!</span>Эхлээд энэ — оноо хүлээн авах уу, шат дүүргэх үү</h2>
     <div class="two">
       <div class="box a"><b>Зөвхөн урьдчилсан «оноо» хүлээн авна</b><i>Оноо хүлээн авна</i><span>F-4 · F-2-R · F-2-99 зэрэг — урьдчилсан үнэлгээний оноо (эсвэл түүнд харгалзах шат) дангаараа шаардлагыг хангана.</span></div>
@@ -139,19 +158,23 @@ footer b{color:#334155}
     <p>Урьдчилсан үнэлгээний оноо 2 жил хүчинтэй. Харин нэг удаа хүлээн зөвшөөрөгдсөн «дүүргэлт» хугацааны хязгааргүй. Шалгалт өгөөд хичээлд суухгүй бол F-2-7-д 0 оноо болно.</p>
   </section>
 
-  <section class="card"><h2><span class="n">1</span>CBT шалгалтын 3 төрөл — юу хэрхэн тооцогдох вэ</h2>
+  <section class="card"><h2><span class="n">1</span>Визээ сонгож шалгах</h2>
+    <p>Визээ дарж, тухайн визэд шаардагдах оноо, шатны нөхцөлийг л харна уу. Бүгдийг харах бол «Бүгд»-ыг дарна уу.</p>
+    <div class="filters"><button class="on" data-f="all">Бүгд</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
+    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Ажил хайгчийн виз (оноот систем)</b><span class="need bo">Оноо + дүүргэлт</span></div><ul><li class="">Нийт 190 онооноос 60 ба түүнээс дээш (зарласан 21 улсын иргэд 80+)</li><li class="">Урьдчилсан 41+ (2-р шат дүүргэсэн): +5 оноо</li><li class="">61+ (3-р шат): +10 оноо</li><li class="">81+ эсвэл дунд шалгалт тэнцсэн (4-р шат): +15 оноо</li><li class="">Эцсийн шалгалт тэнцсэн · 5-р шат дүүргэсэн: +20 оноо</li><li class="">Дотоодын их сургууль төгссөнөөс хойш 3 жил дотор солонгос хэл сайн бол: дунд шалгалт тэнцсэн эсвэл урьдчилсан 81+ (5-р шат) бол оноот систем, санхүүгийн чадварын баримтаас чөлөөлөгдөнө</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Ур чадварт ажилтан (E-7-4 · E-7-4R)</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">300 онооноос солонгос хэлээр доод тал нь 50 оноо заавал</li><li class="">Урьдчилсан 41~60 (2-р шат дүүргэсэн): 50 оноо</li><li class="">61~80 (3-р шат): 80 оноо</li><li class="">81+ (4-р шат дүүргэсэн · дунд шалгалт тэнцсэн): 120 оноо — хамгийн өндөр</li><li class="">1-р шат дүүргэсэн бол сунгах үед «хичээл зүтгэл гаргасан» гэж тооцно</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Оноот системтэй чадварлаг хүн</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">170 онооноос 80 ба түүнээс дээш</li><li class="warn">⚠️ Урьдчилсан үнэлгээний оноог ХҮЛЭЭН АВАХГҮЙ — зөвхөн шат дүүргэлт</li><li class="">1-р шат 3 · 2-р шат 5 · 3-р шат 10 · 4-р шат 15 оноо</li><li class="">5-р шат 20 оноо + тусдаа нэмэлт 10 оноо = нийт 30 оноо</li><li class="">Дунд шалгалт тэнцсэн = 4-р шат дүүргэсэн 15 оноо</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Бүс нутгийн тусгай чадварлаг хүн</b><span class="need bo">Оноо + дүүргэлт</span></div><ul><li class="">2026.8.3-наас шаардлага хөнгөрсөн</li><li class="">Урьдчилсан үнэлгээгээр 4-р шат буюу түүнээс дээш (61+)</li><li class="">Эсвэл 3-р шат буюу түүнээс дээш дүүргэсэн</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Удаан хугацаагаар оршин суух</b><span class="need bo">Оноо + дүүргэлт</span></div><ul><li class="">Урьдчилсан үнэлгээ 81+</li><li class="">Эсвэл 4-р шат буюу түүнээс дээш дүүргэсэн</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Гадаадад амьдарч буй солонгос үндэстэн</b><span class="need bo">Оноо + дүүргэлт</span></div><ul><li class="">Урьдчилсан 21+ эсвэл 1-р шат буюу түүнээс дээш дүүргэсэн</li><li class="">Хамгийн ихдээ 3 жил олгоно</li><li class="">2027 онд 2-р шат, 2029 онд 3-р шат болж шаардлага өсөхөөр зарлагдсан</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Гэрлэлтийн цагаач</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">2-р шат буюу түүнээс дээш дүүргэсэн (2 жилийн дотор)</li><li class="">Зөвхөн урьдчилсан оноогоор тооцох журам байхгүй</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Оюутны цагийн ажил (мэргэжлийн диплом, бакалаврын 1~2-р курс)</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">3-р шат буюу түүнээс дээш дүүргэсэн</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Технологийн стартап (оноот систем)</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">3-р шат буюу түүнээс дээш дүүргэсэн</li><li class="">Оноот системд +10 оноо</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Удаан хугацаагаар оршин сууж буй хүүхдийн эцэг эх</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">Хүүхдийн боловсролын эрхийг хамгаалах хүрээнд эцэг эх заавал үзэх 2 сургалтын нэг</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>Байнгын оршин суух эрх</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">5-р шатны үндсэн хөтөлбөр (70 цаг) дүүргэсэн</li><li class="">Эсвэл эцсийн үнэлгээнд 60+ оноо авч тэнцсэн</li><li class="">Урьдчилсан 85+ бол хичээлгүйгээр эцсийн үнэлгээнд сууж болно (зөвхөн PBT)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Иргэншил авах</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">5-р шат бүтнээр (үндсэн 70 + гүнзгийрүүлсэн 30 = 100 цаг) дүүргэсэн</li><li class="">Иргэншлийн эцсийн үнэлгээ (CBT боломжтой) тэнцсэн</li><li class="">Тэнцвэл иргэншлийн ярилцлагаас чөлөөлөгдөнө</li></ul></div></div>
+  </section>
+  </section>
+
+  <section class="panel" id="tab-2" role="tabpanel" aria-labelledby="tabbtn-2" data-panel="2" hidden>
+  <section class="card"><h2><span class="n">2</span>CBT шалгалтын 3 төрөл — юу хэрхэн тооцогдох вэ</h2>
     <p>KIIP-ийн шалгалт нь зорилгоороо ялгаатай 3 төрөл. Бүгдийн хураамж 38,000 вон бөгөөд бүртгэлийг kiiptest.org сайтаар хийнэ.</p>
     <div class="evs"><div class="ev e1"><div class="evh"><span class="tag">Урьдчилсан</span><b>Placement · шат тогтоох</b><span class="fee">38,000</span></div><ul class="ticks"><li>0~100 оноогоор 0~5-р шатыг тогтооно.</li><li>Оноо 2 жил хүчинтэй.</li><li>85 ба түүнээс дээш бол хичээлгүйгээр 2 жилийн дотор байнгын оршин суух (F-5)-ын эцсийн үнэлгээнд сууж болно.</li><li>81 ба түүнээс дээш бол 5-р шатанд хуваарилагдана.</li></ul></div><div class="ev e2"><div class="evh"><span class="tag">Дунд</span><b>Mid-term · 4-р шат дүүргэлт</b><span class="fee">38,000</span></div><ul class="ticks"><li>4-р шатыг дүүргэсний дараа сууна.</li><li>60 ба түүнээс дээш бол 4-р шат дүүргэсэнд тооцно.</li><li>Дүүргэлтийн хүлээн зөвшөөрөлт хугацааны хязгааргүй.</li><li>CBT нь семестрийн сүүлийн 4 долоо хоногт Даваа, Баасан гарагт болно.</li></ul></div><div class="ev e3"><div class="evh"><span class="tag">Эцсийн</span><b>Final · 5-р шатын дараа</b><span class="fee">38,000</span></div><ul class="ticks"><li>5-р шатыг дуусгасны дараа сууж, 60 ба түүнээс дээш бол тэнцэнэ.</li><li>Байнгын оршин суух (F-5)-ынх зөвхөн цаасан (PBT) шалгалтаар болно.</li><li>Иргэншлийнх PBT ба CBT хоёулаар өгч болно.</li><li>Тэнцвэл байнгын оршин суухын үндсэн мэдлэг эсвэл иргэншлийн ярилцлагын шаардлагаас чөлөөлөгдөнө.</li></ul></div></div>
     <table><thead><tr><th>Урьдчилсан оноо</th><th>Тогтоох шат</th><th>Энэ оноогоор болох зүйл</th></tr></thead><tbody><tr><td class="sc">0~2</td><td class="lv">0-р шат</td><td>Аман хэсэгт 3 онооноос доош бол 0-р шат</td></tr><tr><td class="sc">3~20</td><td class="lv">1-р шат</td><td>F-4-д 21 онооноос дээш шаардлагатай</td></tr><tr><td class="sc">21~40</td><td class="lv">2-р шат</td><td>F-4-ийн шаардлага · F-6-д 2-р шат дүүргэх</td></tr><tr><td class="sc">41~60</td><td class="lv">3-р шат</td><td>D-10-1 +5 оноо · E-7-4 50 оноо · F-2-R шатны шаардлага</td></tr><tr><td class="sc">61~80</td><td class="lv">4-р шат</td><td>D-10-1 +10 оноо · E-7-4 80 оноо · F-2-R хуваарилалт</td></tr><tr><td class="sc">81~100</td><td class="lv">5-р шат</td><td>F-2-99 · E-7-4 120 оноо · D-10-1 +15 оноо</td></tr></tbody></table>
     <p class="note">Урьдчилсан оноо 2 жил хүчинтэй бөгөөд зөвхөн оноогоор хангагдах нь F-4 (21+) · F-2-R (61+) · F-2-99 (81+) юм.</p>
   </section>
-
-  <section class="card"><h2><span class="n">2</span>Визээ сонгож шалгах</h2>
-    <p>Визээ дарж, тухайн визэд шаардагдах оноо, шатны нөхцөлийг л харна уу. Бүгдийг харах бол «Бүгд»-ыг дарна уу.</p>
-    <div class="filters"><button class="on" data-f="all">Бүгд</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
-    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Ажил хайгчийн виз (оноот систем)</b><span class="need bo">Оноо + дүүргэлт</span></div><ul><li class="">Нийт 190 онооноос 60 ба түүнээс дээш (зарласан 21 улсын иргэд 80+)</li><li class="">Урьдчилсан 41+ (2-р шат дүүргэсэн): +5 оноо</li><li class="">61+ (3-р шат): +10 оноо</li><li class="">81+ эсвэл дунд шалгалт тэнцсэн (4-р шат): +15 оноо</li><li class="">Эцсийн шалгалт тэнцсэн · 5-р шат дүүргэсэн: +20 оноо</li><li class="">Дотоодын их сургууль төгссөнөөс хойш 3 жил дотор солонгос хэл сайн бол: дунд шалгалт тэнцсэн эсвэл урьдчилсан 81+ (5-р шат) бол оноот систем, санхүүгийн чадварын баримтаас чөлөөлөгдөнө</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Ур чадварт ажилтан (E-7-4 · E-7-4R)</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">300 онооноос солонгос хэлээр доод тал нь 50 оноо заавал</li><li class="">Урьдчилсан 41~60 (2-р шат дүүргэсэн): 50 оноо</li><li class="">61~80 (3-р шат): 80 оноо</li><li class="">81+ (4-р шат дүүргэсэн · дунд шалгалт тэнцсэн): 120 оноо — хамгийн өндөр</li><li class="">1-р шат дүүргэсэн бол сунгах үед «хичээл зүтгэл гаргасан» гэж тооцно</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Оноот системтэй чадварлаг хүн</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">170 онооноос 80 ба түүнээс дээш</li><li class="warn">⚠️ Урьдчилсан үнэлгээний оноог ХҮЛЭЭН АВАХГҮЙ — зөвхөн шат дүүргэлт</li><li class="">1-р шат 3 · 2-р шат 5 · 3-р шат 10 · 4-р шат 15 оноо</li><li class="">5-р шат 20 оноо + тусдаа нэмэлт 10 оноо = нийт 30 оноо</li><li class="">Дунд шалгалт тэнцсэн = 4-р шат дүүргэсэн 15 оноо</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Бүс нутгийн тусгай чадварлаг хүн</b><span class="need bo">Оноо + дүүргэлт</span></div><ul><li class="">2026.8.3-наас шаардлага хөнгөрсөн</li><li class="">Урьдчилсан үнэлгээгээр 4-р шат буюу түүнээс дээш (61+)</li><li class="">Эсвэл 3-р шат буюу түүнээс дээш дүүргэсэн</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Удаан хугацаагаар оршин суух</b><span class="need bo">Оноо + дүүргэлт</span></div><ul><li class="">Урьдчилсан үнэлгээ 81+</li><li class="">Эсвэл 4-р шат буюу түүнээс дээш дүүргэсэн</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Гадаадад амьдарч буй солонгос үндэстэн</b><span class="need bo">Оноо + дүүргэлт</span></div><ul><li class="">Урьдчилсан 21+ эсвэл 1-р шат буюу түүнээс дээш дүүргэсэн</li><li class="">Хамгийн ихдээ 3 жил олгоно</li><li class="">2027 онд 2-р шат, 2029 онд 3-р шат болж шаардлага өсөхөөр зарлагдсан</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Гэрлэлтийн цагаач</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">2-р шат буюу түүнээс дээш дүүргэсэн (2 жилийн дотор)</li><li class="">Зөвхөн урьдчилсан оноогоор тооцох журам байхгүй</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Оюутны цагийн ажил (мэргэжлийн диплом, бакалаврын 1~2-р курс)</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">3-р шат буюу түүнээс дээш дүүргэсэн</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Технологийн стартап (оноот систем)</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">3-р шат буюу түүнээс дээш дүүргэсэн</li><li class="">Оноот системд +10 оноо</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Удаан хугацаагаар оршин сууж буй хүүхдийн эцэг эх</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">Хүүхдийн боловсролын эрхийг хамгаалах хүрээнд эцэг эх заавал үзэх 2 сургалтын нэг</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>Байнгын оршин суух эрх</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">5-р шатны үндсэн хөтөлбөр (70 цаг) дүүргэсэн</li><li class="">Эсвэл эцсийн үнэлгээнд 60+ оноо авч тэнцсэн</li><li class="">Урьдчилсан 85+ бол хичээлгүйгээр эцсийн үнэлгээнд сууж болно (зөвхөн PBT)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Иргэншил авах</b><span class="need cm">Шат дүүргэх</span></div><ul><li class="">5-р шат бүтнээр (үндсэн 70 + гүнзгийрүүлсэн 30 = 100 цаг) дүүргэсэн</li><li class="">Иргэншлийн эцсийн үнэлгээ (CBT боломжтой) тэнцсэн</li><li class="">Тэнцвэл иргэншлийн ярилцлагаас чөлөөлөгдөнө</li></ul></div></div>
   </section>
 
+  <section class="panel" id="tab-3" role="tabpanel" aria-labelledby="tabbtn-3" data-panel="3" hidden>
   <section class="card"><h2><span class="n">3</span>Амархан андуурдаг 4 зүйл</h2><details><summary>Урьдчилсан 81 оноо авбал F-2-7-д 30 оноо авах уу?</summary><p>Үгүй. F-2-7 нь оноог хүлээн авдаггүй, зөвхөн шат дүүргэлтийг тооцдог. Хичээлд суугаагүй бол 0 оноо. 81 оноо нь зөвхөн 5-р шатанд хуваарилагдсан гэсэн үг.</p></details><details><summary>Дунд шалгалт тэнцвэл хаана хүртэл тооцогдох вэ?</summary><p>4-р шат дүүргэсэн гэж тооцогдоно. E-7-4-д солонгос хэлний 120 оноо, F-2-7-д 15 оноо, D-10-1-д +15 оноо болно.</p></details><details><summary>Шалгалт өгөөд хичээлд суухгүй бол яах вэ?</summary><p>Оноог л хүлээн авдаг виз (F-4 · F-2-R · F-2-99) бол болно. Харин F-2-7 · F-6 · D-2 · D-8-4 · E-7-4-д дүүргэлтийн бүртгэл байхгүй бол тооцохгүй.</p></details><details><summary>Урьдчилсан оноо 2 жил өнгөрвөл яах вэ?</summary><p>Дахин шалгалт өгөх шаардлагатай. Харин нэг удаа тооцогдсон шат дүүргэлт хугацаагаа алддаггүй.</p></details></section>
 
   <section class="card"><h2><span class="n">4</span>Хураамж ба бүртгэл</h2>
@@ -160,6 +183,7 @@ footer b{color:#334155}
   </section>
 
   <section class="card"><h2><span class="n">5</span>Анхаарах зүйлс</h2><ul class="ticks"><li>F-2-7 урьдчилсан оноог хүлээн авахгүй. Заавал шат дүүргэсэн бүртгэл байх ёстой.</li><li>Дунд шалгалт тэнцсэн нь «4-р шат дүүргэсэн» гэсэн үг. Хамгийн өндөр оноо хэрэгтэй E-7-4-д 4-р шат дүүргэлт (эсвэл урьдчилсан 81+) шаардлагатай.</li><li>Байнгын оршин суух (F-5)-ын эцсийн үнэлгээ зөвхөн цаасан (PBT) шалгалтаар болно.</li><li>Иргэншилд 5-р шатыг бүтнээр (70+30=100 цаг) дүүргэх ёстой, иргэншлийн эцсийн үнэлгээг CBT-ээр ч өгч болно.</li><li>F-4-ийн шаардлага 2027 онд 2-р шат, 2029 онд 3-р шат болж өснө.</li><li>Шат дүүргэлт хугацаагаа алддаггүй ч урьдчилсан оноо 2 жилийн дараа дахин шалгалт шаардана.</li></ul></section>
+  </section>
 </main>
 <section class="promo"><a href="https://m.me/MonKoreaLaw" target="_blank" rel="noopener">
   <span class="pt">Миний визэд тохирох оноо, шатны нөхцөлийг Messenger-ээр шалгуулаарай</span>
@@ -167,6 +191,35 @@ footer b{color:#334155}
 </a></section>
 <footer><b>Солонгос улсын хууль дүрэм · 10 хэлээр</b><br>Эх сурвалж: Хууль Зүйн Яамны зарлал болон 2026 оны 11 сарын Hi Korea гарын авлага.</footer>
 <script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs .tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var bar=document.querySelector('.tabs');
+  function show(id){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i].getAttribute('data-tab')===id;
+      tabs[i].classList.toggle('on',on);
+      tabs[i].setAttribute('aria-selected',on?'true':'false');
+      tabs[i].tabIndex=on?0:-1;
+    }
+    for(var j=0;j<panels.length;j++){
+      var vis=panels[j].getAttribute('data-panel')===id;
+      panels[j].hidden=!vis;
+    }
+    if(bar&&bar.getBoundingClientRect().top<0){window.scrollTo(0,bar.getBoundingClientRect().top+window.pageYOffset-6);}
+  }
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){show(this.getAttribute('data-tab'));});
+    tabs[i].addEventListener('keydown',function(e){
+      var k=e.key,idx=tabs.indexOf(this),next=null;
+      if(k==='ArrowRight'||k==='ArrowDown'){next=tabs[(idx+1)%tabs.length];}
+      else if(k==='ArrowLeft'||k==='ArrowUp'){next=tabs[(idx-1+tabs.length)%tabs.length];}
+      else if(k==='Home'){next=tabs[0];}
+      else if(k==='End'){next=tabs[tabs.length-1];}
+      if(next){e.preventDefault();next.focus();show(next.getAttribute('data-tab'));}
+    });
+  }
+})();
 (function(){
   var btns=document.querySelectorAll('.filters button');
   var cards=document.querySelectorAll('.vz');

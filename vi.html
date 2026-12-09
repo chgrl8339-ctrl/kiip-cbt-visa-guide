@@ -46,6 +46,18 @@ main{max-width:960px;margin:0 auto;padding:14px 12px 8px}
 .facts .f{background:#fff;border:1px solid var(--border);border-radius:14px;padding:11px 6px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05)}
 .facts .f b{display:block;font-size:clamp(15px,4vw,19px);font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.25}
 .facts .f span{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.3}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 13px;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 7px;box-shadow:0 7px 12px -10px rgba(15,23,42,.35)}
+.tabs .tab{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:8px 5px 9px;color:var(--navy);box-shadow:0 3px 12px rgba(15,23,42,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .1s;min-height:56px}
+.tabs .tab .tn{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e2e8f0;color:#334155;font-size:11.5px;font-weight:800;line-height:1;flex:0 0 auto}
+.tabs .tab .tl{font-size:12.2px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all;text-align:center}
+.tabs .tab:hover{border-color:#94a3b8}
+.tabs .tab:active{transform:translateY(1px)}
+.tabs .tab:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.tabs .tab.on{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(11,19,43,.24)}
+.tabs .tab.on .tn{background:var(--gold);color:var(--navy)}
+.tabs .tab.on .tl{color:var(--gold)}
+@media(min-width:620px){.tabs .tab{flex-direction:row;gap:8px;min-height:0;padding:11px 10px}.tabs .tab .tl{font-size:14px}}
+.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px 15px 17px;margin-bottom:13px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
 .card h2{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:16.5px;font-weight:800;line-height:1.4}
 .card h2 .n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -131,6 +143,13 @@ footer b{color:#334155}
     <div class="f"><b>2 năm</b><span>Hiệu lực điểm sơ bộ</span></div>
   </div>
 
+  <nav class="tabs" role="tablist" aria-label="Thẻ visa, bài thi và lệ phí">
+    <button type="button" class="tab on" role="tab" id="tabbtn-1" aria-controls="tab-1" aria-selected="true" data-tab="1"><span class="tn">1</span><span class="tl">Visa &amp; điểm</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-2" aria-controls="tab-2" aria-selected="false" tabindex="-1" data-tab="2"><span class="tn">2</span><span class="tl">3 bài thi</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-3" aria-controls="tab-3" aria-selected="false" tabindex="-1" data-tab="3"><span class="tn">3</span><span class="tl">Hỏi đáp &amp; lệ phí</span></button>
+  </nav>
+
+  <section class="panel" id="tab-1" role="tabpanel" aria-labelledby="tabbtn-1" data-panel="1">
   <section class="split"><h2><span class="ic">!</span>Xem điều này trước — chỉ cần điểm hay phải hoàn thành cấp</h2>
     <div class="two">
       <div class="box a"><b>Chỉ cần điểm đánh giá sơ bộ</b><i>Nhận điểm</i><span>F-4 · F-2-R · F-2-99 — chỉ điểm sơ bộ (hoặc cấp học tương ứng) đã đủ điều kiện.</span></div>
@@ -139,19 +158,23 @@ footer b{color:#334155}
     <p>Điểm sơ bộ chỉ có hiệu lực 2 năm. Ngược lại, cấp học đã hoàn thành một khi được công nhận thì không có thời hạn. Chỉ thi mà không học thì F-2-7 được 0 điểm.</p>
   </section>
 
-  <section class="card"><h2><span class="n">1</span>Ba kỳ thi CBT — mỗi kỳ được công nhận ra sao</h2>
+  <section class="card"><h2><span class="n">1</span>Kiểm tra theo visa của bạn</h2>
+    <p>Bấm vào một visa để chỉ xem điều kiện điểm và cấp học của visa đó. Bấm Tất cả để xem toàn bộ.</p>
+    <div class="filters"><button class="on" data-f="all">Tất cả</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
+    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Visa tìm việc (diện tính điểm)</b><span class="need bo">Điểm + hoàn thành</span></div><ul><li class="">Từ 60/190 điểm (công dân 21 quốc gia trong danh sách: 80+)</li><li class="">Sơ bộ 41+ (hoàn thành cấp 2): +5 điểm</li><li class="">61+ (cấp 3): +10 điểm</li><li class="">81+ hoặc đỗ giữa kỳ (cấp 4): +15 điểm</li><li class="">Đỗ tổng hợp · hoàn thành cấp 5: +20 điểm</li><li class="">Tốt nghiệp đại học Hàn Quốc trong 3 năm, tiếng Hàn tốt: đỗ giữa kỳ hoặc sơ bộ 81+ (cấp 5) thì miễn hệ tính điểm và giấy tờ chứng minh tài chính</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Lao động có kỹ năng (E-7-4 · E-7-4R)</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Trong 300 điểm, tiếng Hàn tối thiểu 50 điểm là bắt buộc</li><li class="">Sơ bộ 41–60 (hoàn thành cấp 2): 50 điểm</li><li class="">61–80 (cấp 3): 80 điểm</li><li class="">81+ (hoàn thành cấp 4 · đỗ giữa kỳ): 120 điểm — cao nhất</li><li class="">Hoàn thành cấp 1 được công nhận là có nỗ lực học khi gia hạn</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Nhân tài ưu tú diện tính điểm</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Từ 80/170 điểm</li><li class="warn">⚠️ KHÔNG công nhận điểm sơ bộ — chỉ công nhận hoàn thành cấp</li><li class="">Cấp 1: 3 · cấp 2: 5 · cấp 3: 10 · cấp 4: 15 điểm</li><li class="">Cấp 5: 20 điểm + 10 điểm cộng riêng = tối đa 30 điểm</li><li class="">Đỗ giữa kỳ = hoàn thành cấp 4, 15 điểm</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Nhân tài ưu tú khu vực</b><span class="need bo">Điểm + hoàn thành</span></div><ul><li class="">Điều kiện được nới từ 3/8/2026</li><li class="">Đánh giá sơ bộ được xếp cấp 4 trở lên (61+)</li><li class="">Hoặc hoàn thành cấp 3 trở lên</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Tư cách cư trú dài hạn</b><span class="need bo">Điểm + hoàn thành</span></div><ul><li class="">Điểm sơ bộ 81+</li><li class="">Hoặc hoàn thành cấp 4 trở lên</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Người gốc Hàn ở nước ngoài</b><span class="need bo">Điểm + hoàn thành</span></div><ul><li class="">Sơ bộ 21+ hoặc hoàn thành cấp 1 trở lên</li><li class="">Được cấp tối đa 3 năm</li><li class="">Dự kiến nâng lên cấp 2 vào 2027 và cấp 3 vào 2029</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Kết hôn di trú</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành cấp 2 trở lên (trong 2 năm)</li><li class="">Không có quy định chỉ dùng điểm sơ bộ</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Du học sinh làm thêm (cao đẳng nghề, đại học năm 1–2)</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành cấp 3 trở lên</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Khởi nghiệp công nghệ (diện tính điểm)</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành cấp 3 trở lên</li><li class="">+10 điểm trong hệ tính điểm</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Cha mẹ của trẻ cư trú dài hạn</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Một trong hai khóa học bắt buộc cho cha mẹ thuộc diện bảo vệ quyền học tập của trẻ</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>Thường trú</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành chương trình cơ bản cấp 5 (70 giờ)</li><li class="">Hoặc đỗ kỳ tổng hợp từ 60 điểm</li><li class="">Sơ bộ 85+ thì thi tổng hợp không cần học (chỉ PBT)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Nhập tịch</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành toàn bộ cấp 5 (cơ bản 70 + nâng cao 30 = 100 giờ)</li><li class="">Đỗ kỳ tổng hợp nhập tịch (được thi CBT)</li><li class="">Đỗ thì được miễn phỏng vấn nhập tịch</li></ul></div></div>
+  </section>
+  </section>
+
+  <section class="panel" id="tab-2" role="tabpanel" aria-labelledby="tabbtn-2" data-panel="2" hidden>
+  <section class="card"><h2><span class="n">2</span>Ba kỳ thi CBT — mỗi kỳ được công nhận ra sao</h2>
     <p>KIIP có ba kỳ thi với mục đích khác nhau. Lệ phí đều là 38.000 won và đăng ký trên kiiptest.org.</p>
     <div class="evs"><div class="ev e1"><div class="evh"><span class="tag">Sơ bộ</span><b>Placement · xếp cấp</b><span class="fee">38,000</span></div><ul class="ticks"><li>Điểm 0–100 để xếp cấp 0–5.</li><li>Điểm có hiệu lực 2 năm.</li><li>Từ 85 điểm có thể thi tổng hợp cho thường trú trong 2 năm mà không cần học.</li><li>Từ 81 điểm được xếp cấp 5.</li></ul></div><div class="ev e2"><div class="evh"><span class="tag">Giữa kỳ</span><b>Mid-term · công nhận hoàn thành cấp 4</b><span class="fee">38,000</span></div><ul class="ticks"><li>Thi sau khi hoàn thành cấp 4.</li><li>Từ 60 điểm được công nhận đã hoàn thành cấp 4.</li><li>Công nhận hoàn thành không có thời hạn.</li><li>CBT được tổ chức vào thứ Hai và thứ Sáu trong 4 tuần cuối học kỳ.</li></ul></div><div class="ev e3"><div class="evh"><span class="tag">Tổng hợp</span><b>Final · sau cấp 5</b><span class="fee">38,000</span></div><ul class="ticks"><li>Thi sau khi học xong cấp 5, từ 60 điểm là đỗ.</li><li>Kỳ thi cho thường trú chỉ thi trên giấy (PBT).</li><li>Kỳ thi cho nhập tịch có thể thi PBT hoặc CBT.</li><li>Đỗ thì được miễn kiến thức cơ bản cho thường trú hoặc phỏng vấn nhập tịch.</li></ul></div></div>
     <table><thead><tr><th>Điểm sơ bộ</th><th>Cấp được xếp</th><th>Điểm này cho phép gì</th></tr></thead><tbody><tr><td class="sc">0–2</td><td class="lv">Cấp 0</td><td>Dưới 3 điểm phần nói thì vào cấp 0</td></tr><tr><td class="sc">3–20</td><td class="lv">Cấp 1</td><td>F-4 cần từ 21 điểm</td></tr><tr><td class="sc">21–40</td><td class="lv">Cấp 2</td><td>Điều kiện F-4 · F-6 cần hoàn thành cấp 2</td></tr><tr><td class="sc">41–60</td><td class="lv">Cấp 3</td><td>D-10-1 +5 điểm · E-7-4 50 điểm · điều kiện cấp của F-2-R</td></tr><tr><td class="sc">61–80</td><td class="lv">Cấp 4</td><td>D-10-1 +10 điểm · E-7-4 80 điểm · F-2-R được xếp cấp</td></tr><tr><td class="sc">81–100</td><td class="lv">Cấp 5</td><td>F-2-99 · E-7-4 120 điểm · D-10-1 +15 điểm</td></tr></tbody></table>
     <p class="note">Điểm sơ bộ có hiệu lực 2 năm; chỉ dùng điểm mà đủ điều kiện là F-4 (21+) · F-2-R (61+) · F-2-99 (81+).</p>
   </section>
-
-  <section class="card"><h2><span class="n">2</span>Kiểm tra theo visa của bạn</h2>
-    <p>Bấm vào một visa để chỉ xem điều kiện điểm và cấp học của visa đó. Bấm Tất cả để xem toàn bộ.</p>
-    <div class="filters"><button class="on" data-f="all">Tất cả</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
-    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Visa tìm việc (diện tính điểm)</b><span class="need bo">Điểm + hoàn thành</span></div><ul><li class="">Từ 60/190 điểm (công dân 21 quốc gia trong danh sách: 80+)</li><li class="">Sơ bộ 41+ (hoàn thành cấp 2): +5 điểm</li><li class="">61+ (cấp 3): +10 điểm</li><li class="">81+ hoặc đỗ giữa kỳ (cấp 4): +15 điểm</li><li class="">Đỗ tổng hợp · hoàn thành cấp 5: +20 điểm</li><li class="">Tốt nghiệp đại học Hàn Quốc trong 3 năm, tiếng Hàn tốt: đỗ giữa kỳ hoặc sơ bộ 81+ (cấp 5) thì miễn hệ tính điểm và giấy tờ chứng minh tài chính</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Lao động có kỹ năng (E-7-4 · E-7-4R)</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Trong 300 điểm, tiếng Hàn tối thiểu 50 điểm là bắt buộc</li><li class="">Sơ bộ 41–60 (hoàn thành cấp 2): 50 điểm</li><li class="">61–80 (cấp 3): 80 điểm</li><li class="">81+ (hoàn thành cấp 4 · đỗ giữa kỳ): 120 điểm — cao nhất</li><li class="">Hoàn thành cấp 1 được công nhận là có nỗ lực học khi gia hạn</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Nhân tài ưu tú diện tính điểm</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Từ 80/170 điểm</li><li class="warn">⚠️ KHÔNG công nhận điểm sơ bộ — chỉ công nhận hoàn thành cấp</li><li class="">Cấp 1: 3 · cấp 2: 5 · cấp 3: 10 · cấp 4: 15 điểm</li><li class="">Cấp 5: 20 điểm + 10 điểm cộng riêng = tối đa 30 điểm</li><li class="">Đỗ giữa kỳ = hoàn thành cấp 4, 15 điểm</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Nhân tài ưu tú khu vực</b><span class="need bo">Điểm + hoàn thành</span></div><ul><li class="">Điều kiện được nới từ 3/8/2026</li><li class="">Đánh giá sơ bộ được xếp cấp 4 trở lên (61+)</li><li class="">Hoặc hoàn thành cấp 3 trở lên</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Tư cách cư trú dài hạn</b><span class="need bo">Điểm + hoàn thành</span></div><ul><li class="">Điểm sơ bộ 81+</li><li class="">Hoặc hoàn thành cấp 4 trở lên</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Người gốc Hàn ở nước ngoài</b><span class="need bo">Điểm + hoàn thành</span></div><ul><li class="">Sơ bộ 21+ hoặc hoàn thành cấp 1 trở lên</li><li class="">Được cấp tối đa 3 năm</li><li class="">Dự kiến nâng lên cấp 2 vào 2027 và cấp 3 vào 2029</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Kết hôn di trú</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành cấp 2 trở lên (trong 2 năm)</li><li class="">Không có quy định chỉ dùng điểm sơ bộ</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Du học sinh làm thêm (cao đẳng nghề, đại học năm 1–2)</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành cấp 3 trở lên</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Khởi nghiệp công nghệ (diện tính điểm)</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành cấp 3 trở lên</li><li class="">+10 điểm trong hệ tính điểm</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Cha mẹ của trẻ cư trú dài hạn</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Một trong hai khóa học bắt buộc cho cha mẹ thuộc diện bảo vệ quyền học tập của trẻ</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>Thường trú</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành chương trình cơ bản cấp 5 (70 giờ)</li><li class="">Hoặc đỗ kỳ tổng hợp từ 60 điểm</li><li class="">Sơ bộ 85+ thì thi tổng hợp không cần học (chỉ PBT)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Nhập tịch</b><span class="need cm">Cần hoàn thành cấp</span></div><ul><li class="">Hoàn thành toàn bộ cấp 5 (cơ bản 70 + nâng cao 30 = 100 giờ)</li><li class="">Đỗ kỳ tổng hợp nhập tịch (được thi CBT)</li><li class="">Đỗ thì được miễn phỏng vấn nhập tịch</li></ul></div></div>
   </section>
 
+  <section class="panel" id="tab-3" role="tabpanel" aria-labelledby="tabbtn-3" data-panel="3" hidden>
   <section class="card"><h2><span class="n">3</span>Bốn chỗ dễ nhầm</h2><details><summary>Tôi được 81 điểm sơ bộ — có được 30 điểm cho F-2-7 không?</summary><p>Không. F-2-7 không nhận điểm, chỉ nhận cấp học đã hoàn thành. Nếu không đi học thì 0 điểm. 81 điểm chỉ là được xếp cấp 5.</p></details><details><summary>Đỗ giữa kỳ thì được công nhận đến đâu?</summary><p>Được công nhận hoàn thành cấp 4: 120 điểm tiếng Hàn cho E-7-4, 15 điểm cho F-2-7, +15 điểm cho D-10-1.</p></details><details><summary>Chỉ thi mà không học thì sao?</summary><p>Được với visa nhận điểm (F-4 · F-2-R · F-2-99). Nhưng F-2-7 · F-6 · D-2 · D-8-4 · E-7-4 thì không được tính nếu không có hồ sơ hoàn thành.</p></details><details><summary>Điểm sơ bộ quá 2 năm thì sao?</summary><p>Phải thi lại. Còn cấp học đã hoàn thành thì không hết hạn.</p></details></section>
 
   <section class="card"><h2><span class="n">4</span>Lệ phí và đăng ký</h2>
@@ -160,6 +183,7 @@ footer b{color:#334155}
   </section>
 
   <section class="card"><h2><span class="n">5</span>Điều cần lưu ý</h2><ul class="ticks"><li>F-2-7 không nhận điểm sơ bộ. Phải có hồ sơ hoàn thành cấp học.</li><li>Đỗ giữa kỳ nghĩa là hoàn thành cấp 4. E-7-4 cần điểm cao nhất nên cần hoàn thành cấp 4 (hoặc điểm sơ bộ 81+).</li><li>Kỳ tổng hợp cho thường trú chỉ thi trên giấy (PBT), không thi bằng CBT.</li><li>Nhập tịch phải hoàn thành toàn bộ cấp 5 (70 + 30 = 100 giờ); kỳ tổng hợp nhập tịch có thể thi CBT.</li><li>Điều kiện F-4 sẽ nâng lên cấp 2 vào 2027 và cấp 3 vào 2029.</li><li>Cấp học đã hoàn thành không hết hạn, nhưng điểm sơ bộ sau 2 năm phải thi lại.</li></ul></section>
+  </section>
 </main>
 <section class="promo"><a href="https://m.me/61596826095438" target="_blank" rel="noopener">
   <span class="pt">Hỏi qua Messenger điểm và cấp học mà visa của bạn cần</span>
@@ -167,6 +191,35 @@ footer b{color:#334155}
 </a></section>
 <footer><b>Luật &amp; Xuất nhập cảnh Hàn Quốc · 10 ngôn ngữ</b><br>Nguồn: thông báo của Bộ Tư pháp và sổ tay Hi Korea tháng 11/2026.</footer>
 <script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs .tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var bar=document.querySelector('.tabs');
+  function show(id){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i].getAttribute('data-tab')===id;
+      tabs[i].classList.toggle('on',on);
+      tabs[i].setAttribute('aria-selected',on?'true':'false');
+      tabs[i].tabIndex=on?0:-1;
+    }
+    for(var j=0;j<panels.length;j++){
+      var vis=panels[j].getAttribute('data-panel')===id;
+      panels[j].hidden=!vis;
+    }
+    if(bar&&bar.getBoundingClientRect().top<0){window.scrollTo(0,bar.getBoundingClientRect().top+window.pageYOffset-6);}
+  }
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){show(this.getAttribute('data-tab'));});
+    tabs[i].addEventListener('keydown',function(e){
+      var k=e.key,idx=tabs.indexOf(this),next=null;
+      if(k==='ArrowRight'||k==='ArrowDown'){next=tabs[(idx+1)%tabs.length];}
+      else if(k==='ArrowLeft'||k==='ArrowUp'){next=tabs[(idx-1+tabs.length)%tabs.length];}
+      else if(k==='Home'){next=tabs[0];}
+      else if(k==='End'){next=tabs[tabs.length-1];}
+      if(next){e.preventDefault();next.focus();show(next.getAttribute('data-tab'));}
+    });
+  }
+})();
 (function(){
   var btns=document.querySelectorAll('.filters button');
   var cards=document.querySelectorAll('.vz');

@@ -46,6 +46,18 @@ main{max-width:960px;margin:0 auto;padding:14px 12px 8px}
 .facts .f{background:#fff;border:1px solid var(--border);border-radius:14px;padding:11px 6px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05)}
 .facts .f b{display:block;font-size:clamp(15px,4vw,19px);font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.25}
 .facts .f span{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.3}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 13px;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 7px;box-shadow:0 7px 12px -10px rgba(15,23,42,.35)}
+.tabs .tab{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:8px 5px 9px;color:var(--navy);box-shadow:0 3px 12px rgba(15,23,42,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .1s;min-height:56px}
+.tabs .tab .tn{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e2e8f0;color:#334155;font-size:11.5px;font-weight:800;line-height:1;flex:0 0 auto}
+.tabs .tab .tl{font-size:12.2px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all;text-align:center}
+.tabs .tab:hover{border-color:#94a3b8}
+.tabs .tab:active{transform:translateY(1px)}
+.tabs .tab:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.tabs .tab.on{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(11,19,43,.24)}
+.tabs .tab.on .tn{background:var(--gold);color:var(--navy)}
+.tabs .tab.on .tl{color:var(--gold)}
+@media(min-width:620px){.tabs .tab{flex-direction:row;gap:8px;min-height:0;padding:11px 10px}.tabs .tab .tl{font-size:14px}}
+.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px 15px 17px;margin-bottom:13px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
 .card h2{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:16.5px;font-weight:800;line-height:1.4}
 .card h2 .n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -134,6 +146,13 @@ body{line-height:1.88}
     <div class="f"><b>២ ឆ្នាំ</b><span>អាយុកាលពិន្ទុដំបូង</span></div>
   </div>
 
+  <nav class="tabs" role="tablist" aria-label="ផ្ទាំងទិដ្ឋាការ ការប្រឡង និងថ្លៃប្រឡង">
+    <button type="button" class="tab on" role="tab" id="tabbtn-1" aria-controls="tab-1" aria-selected="true" data-tab="1"><span class="tn">1</span><span class="tl">ទិដ្ឋាការ · ពិន្ទុ</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-2" aria-controls="tab-2" aria-selected="false" tabindex="-1" data-tab="2"><span class="tn">2</span><span class="tl">ការប្រឡង 3 ប្រភេទ</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-3" aria-controls="tab-3" aria-selected="false" tabindex="-1" data-tab="3"><span class="tn">3</span><span class="tl">សំណួរ · ថ្លៃប្រឡង</span></button>
+  </nav>
+
+  <section class="panel" id="tab-1" role="tabpanel" aria-labelledby="tabbtn-1" data-panel="1">
   <section class="split"><h2><span class="ic">!</span>មើលចំណុចនេះមុន — យកពិន្ទុ ឬត្រូវបញ្ចប់កម្រិត</h2>
     <div class="two">
       <div class="box a"><b>យកតែពិន្ទុតេស្តដំបូង</b><i>យកពិន្ទុ</i><span>F-4 · F-2-R · F-2-99 — ពិន្ទុដំបូង (ឬកម្រិតដែលពិន្ទុនោះកំណត់) គ្រប់គ្រាន់លក្ខខណ្ឌ។</span></div>
@@ -142,19 +161,23 @@ body{line-height:1.88}
     <p>ពិន្ទុដំបូងមានអាយុកាល ២ ឆ្នាំ។ ចំណែកការបញ្ចប់កម្រិត ពេលទទួលស្គាល់ហើយ គ្មានថ្ងៃផុតកំណត់។ ប្រឡងតែមិនរៀន មានន័យថា F-2-7 បាន ០ ពិន្ទុ។</p>
   </section>
 
-  <section class="card"><h2><span class="n">1</span>ការប្រឡង CBT ៣ ប្រភេទ — ទទួលបានអ្វី</h2>
+  <section class="card"><h2><span class="n">1</span>ពិនិត្យតាមទិដ្ឋាការរបស់អ្នក</h2>
+    <p>ចុចលើទិដ្ឋាការ ដើម្បីមើលតែពិន្ទុ និងលក្ខខណ្ឌកម្រិតរបស់ទិដ្ឋាការនោះ។ ចុច ‘ទាំងអស់’ ដើម្បីមើលទាំងអស់។</p>
+    <div class="filters"><button class="on" data-f="all">ទាំងអស់</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
+    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>ទិដ្ឋាការរកការងារ (ប្រព័ន្ធពិន្ទុ)</b><span class="need bo">ពិន្ទុ + បញ្ចប់កម្រិត</span></div><ul><li class="">៦០ ក្នុង ១៩០ ពិន្ទុ (សញ្ជាតិ ២១ ប្រទេសក្នុងបញ្ជី ៨០+)</li><li class="">ដំបូង ៤១+ (បញ្ចប់កម្រិត ២): +៥ ពិន្ទុ</li><li class="">៦១+ (កម្រិត ៣): +១០ ពិន្ទុ</li><li class="">៨១+ ឬជាប់កណ្តាលឆមាស (កម្រិត ៤): +១៥ ពិន្ទុ</li><li class="">ជាប់រួម · បញ្ចប់កម្រិត ៥: +២០ ពិន្ទុ</li><li class="">ចប់សាកលវិទ្យាល័យកូរ៉េក្នុង ៣ ឆ្នាំ ភាសាកូរ៉េល្អ៖ ជាប់កណ្តាលឆមាស ឬដំបូង ៨១+ (កម្រិត ៥) ត្រូវលើកលែងប្រព័ន្ធពិន្ទុ និងឯកសារហិរញ្ញវត្ថុ</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>កម្មករជំនាញ (E-7-4 · E-7-4R)</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">ក្នុង ៣០០ ពិន្ទុ ត្រូវមានភាសាកូរ៉េយ៉ាងតិច ៥០ ពិន្ទុ</li><li class="">ដំបូង ៤១–៦០ (បញ្ចប់កម្រិត ២): ៥០ ពិន្ទុ</li><li class="">៦១–៨០ (កម្រិត ៣): ៨០ ពិន្ទុ</li><li class="">៨១+ (បញ្ចប់កម្រិត ៤ · ជាប់កណ្តាល): ១២០ ពិន្ទុ — ខ្ពស់បំផុត</li><li class="">បញ្ចប់កម្រិត ១ រាប់ជា ‘ខិតខំរៀន’ ពេលបន្តទិដ្ឋាការ</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>ជនបរទេសពូកែ (ប្រព័ន្ធពិន្ទុ)</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">៨០ ក្នុង ១៧០ ពិន្ទុ</li><li class="warn">⚠️ មិនយកពិន្ទុដំបូង — យកតែការបញ្ចប់កម្រិត</li><li class="">កម្រិត ១: ៣ · កម្រិត ២: ៥ · កម្រិត ៣: ១០ · កម្រិត ៤: ១៥ ពិន្ទុ</li><li class="">កម្រិត ៥: ២០ ពិន្ទុ + បន្ថែម ១០ = អតិបរមា ៣០ ពិន្ទុ</li><li class="">ជាប់កណ្តាល = បញ្ចប់កម្រិត ៤ បាន ១៥ ពិន្ទុ</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>ជនបរទេសពូកែតាមតំបន់</b><span class="need bo">ពិន្ទុ + បញ្ចប់កម្រិត</span></div><ul><li class="">បន្ធូរលក្ខខណ្ឌពី ៣ សីហា ២០២៦</li><li class="">តេស្តដំបូងបានកម្រិត ៤ ឡើងទៅ (៦១+)</li><li class="">ឬបញ្ចប់កម្រិត ៣ ឡើងទៅ</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>ស្ថានភាពស្នាក់នៅរយៈពេលវែង</b><span class="need bo">ពិន្ទុ + បញ្ចប់កម្រិត</span></div><ul><li class="">ពិន្ទុដំបូង ៨១+</li><li class="">ឬបញ្ចប់កម្រិត ៤ ឡើងទៅ</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>ជនជាតិកូរ៉េនៅក្រៅប្រទេស</b><span class="need bo">ពិន្ទុ + បញ្ចប់កម្រិត</span></div><ul><li class="">ដំបូង ២១+ ឬបញ្ចប់កម្រិត ១ ឡើងទៅ</li><li class="">ផ្តល់រយៈពេលអតិបរមា ៣ ឆ្នាំ</li><li class="">ប្រកាសដំឡើងជាកម្រិត ២ ក្នុងឆ្នាំ ២០២៧ និងកម្រិត ៣ ក្នុងឆ្នាំ ២០២៩</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>ជនអន្តោប្រវេសន៍អាពាហ៍ពិពាហ៍</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់កម្រិត ២ ឡើងទៅ (ក្នុង ២ ឆ្នាំ)</li><li class="">គ្មានវិធានយកតែពិន្ទុដំបូង</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>និស្សិតធ្វើការក្រៅម៉ោង (សញ្ញាបត្របច្ចេកទេស, ឆ្នាំ ១–២)</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់កម្រិត ៣ ឡើងទៅ</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>ស្ថាបនិកបច្ចេកវិទ្យា (ប្រព័ន្ធពិន្ទុ)</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់កម្រិត ៣ ឡើងទៅ</li><li class="">+១០ ពិន្ទុ ក្នុងប្រព័ន្ធពិន្ទុ</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>ឪពុកម្តាយកុមារស្នាក់នៅរយៈពេលវែង</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">មួយក្នុងចំណោមវគ្គបណ្តុះបណ្តាល ២ ដែលឪពុកម្តាយត្រូវរៀន តាមវិធានការការពារសិទ្ធិសិក្សាកុមារ</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>លំនៅអចិន្ត្រៃយ៍</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់វគ្គមូលដ្ឋានកម្រិត ៥ (៧០ ម៉ោង)</li><li class="">ឬជាប់ការវាយតម្លៃរួម ៦០+ ពិន្ទុ</li><li class="">ដំបូង ៨៥+ អាចប្រឡងរួមដោយមិនចាំបាច់រៀន (តែ PBT)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>សញ្ជាតិ</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់កម្រិត ៥ ទាំងអស់ (៧០ + ៣០ = ១០០ ម៉ោង)</li><li class="">ជាប់ការវាយតម្លៃរួមសម្រាប់សញ្ជាតិ (ប្រឡង CBT បាន)</li><li class="">ជាប់ហើយ លើកលែងការសម្ភាសន៍សញ្ជាតិ</li></ul></div></div>
+  </section>
+  </section>
+
+  <section class="panel" id="tab-2" role="tabpanel" aria-labelledby="tabbtn-2" data-panel="2" hidden>
+  <section class="card"><h2><span class="n">2</span>ការប្រឡង CBT ៣ ប្រភេទ — ទទួលបានអ្វី</h2>
     <p>KIIP មានការប្រឡង ៣ ប្រភេទដែលគោលបំណងខុសគ្នា។ ថ្លៃ ៣៨,០០០ វ៉ុន ដូចគ្នា ហើយចុះឈ្មោះនៅ kiiptest.org។</p>
     <div class="evs"><div class="ev e1"><div class="evh"><span class="tag">ដំបូង</span><b>Placement · កំណត់កម្រិត</b><span class="fee">38,000</span></div><ul class="ticks"><li>ពិន្ទុ ០–១០០ កំណត់កម្រិត ០–៥។</li><li>ពិន្ទុមានអាយុកាល ២ ឆ្នាំ។</li><li>បាន ៨៥ ពិន្ទុឡើងទៅ អាចប្រឡងរួមសម្រាប់លំនៅអចិន្ត្រៃយ៍ក្នុងរយៈពេល ២ ឆ្នាំ ដោយមិនចាំបាច់រៀន។</li><li>បាន ៨១ ពិន្ទុឡើងទៅ ត្រូវកំណត់កម្រិត ៥។</li></ul></div><div class="ev e2"><div class="evh"><span class="tag">កណ្តាល</span><b>Mid-term · ទទួលស្គាល់ការបញ្ចប់កម្រិត ៤</b><span class="fee">38,000</span></div><ul class="ticks"><li>ប្រឡងបន្ទាប់ពីបញ្ចប់កម្រិត ៤។</li><li>បាន ៦០ ពិន្ទុឡើងទៅ ទទួលស្គាល់ថាបញ្ចប់កម្រិត ៤។</li><li>ការទទួលស្គាល់នេះគ្មានថ្ងៃផុតកំណត់។</li><li>CBT ធ្វើនៅថ្ងៃចន្ទ និងថ្ងៃសុក្រ ក្នុង ៤ សប្តាហ៍ចុងក្រោយនៃឆមាស។</li></ul></div><div class="ev e3"><div class="evh"><span class="tag">រួម</span><b>Final · ក្រោយកម្រិត ៥</b><span class="fee">38,000</span></div><ul class="ticks"><li>ប្រឡងបន្ទាប់ពីរៀនចប់កម្រិត ៥ ហើយបាន ៦០ ពិន្ទុឡើងទៅ ជាការជាប់។</li><li>សម្រាប់លំនៅអចិន្ត្រៃយ៍ ធ្វើតែក្រដាស (PBT)។</li><li>សម្រាប់សញ្ជាតិ អាចប្រឡង PBT ឬ CBT ក៏បាន។</li><li>ជាប់ហើយ ត្រូវលើកលែងពីចំណេះដឹងមូលដ្ឋានសម្រាប់លំនៅអចិន្ត្រៃយ៍ ឬការសម្ភាសន៍សម្រាប់សញ្ជាតិ។</li></ul></div></div>
     <table><thead><tr><th>ពិន្ទុដំបូង</th><th>កម្រិតដែលកំណត់</th><th>ពិន្ទុនេះធ្វើអ្វីបាន</th></tr></thead><tbody><tr><td class="sc">០–២</td><td class="lv">កម្រិត ០</td><td>ផ្នែកនិយាយក្រោម ៣ ពិន្ទុ ចូលកម្រិត ០</td></tr><tr><td class="sc">៣–២០</td><td class="lv">កម្រិត ១</td><td>F-4 ត្រូវការ ២១ ពិន្ទុឡើងទៅ</td></tr><tr><td class="sc">២១–៤០</td><td class="lv">កម្រិត ២</td><td>លក្ខខណ្ឌ F-4 · F-6 ត្រូវបញ្ចប់កម្រិត ២</td></tr><tr><td class="sc">៤១–៦០</td><td class="lv">កម្រិត ៣</td><td>D-10-1 +៥ · E-7-4 ៥០ · លក្ខខណ្ឌកម្រិត F-2-R</td></tr><tr><td class="sc">៦១–៨០</td><td class="lv">កម្រិត ៤</td><td>D-10-1 +១០ · E-7-4 ៨០ · F-2-R ត្រូវកំណត់</td></tr><tr><td class="sc">៨១–១០០</td><td class="lv">កម្រិត ៥</td><td>F-2-99 · E-7-4 ១២០ · D-10-1 +១៥</td></tr></tbody></table>
     <p class="note">ពិន្ទុដំបូងមានអាយុកាល ២ ឆ្នាំ ហើយយកតែពិន្ទុបានគឺ F-4 (២១+) · F-2-R (៦១+) · F-2-99 (៨១+)។</p>
   </section>
-
-  <section class="card"><h2><span class="n">2</span>ពិនិត្យតាមទិដ្ឋាការរបស់អ្នក</h2>
-    <p>ចុចលើទិដ្ឋាការ ដើម្បីមើលតែពិន្ទុ និងលក្ខខណ្ឌកម្រិតរបស់ទិដ្ឋាការនោះ។ ចុច ‘ទាំងអស់’ ដើម្បីមើលទាំងអស់។</p>
-    <div class="filters"><button class="on" data-f="all">ទាំងអស់</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
-    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>ទិដ្ឋាការរកការងារ (ប្រព័ន្ធពិន្ទុ)</b><span class="need bo">ពិន្ទុ + បញ្ចប់កម្រិត</span></div><ul><li class="">៦០ ក្នុង ១៩០ ពិន្ទុ (សញ្ជាតិ ២១ ប្រទេសក្នុងបញ្ជី ៨០+)</li><li class="">ដំបូង ៤១+ (បញ្ចប់កម្រិត ២): +៥ ពិន្ទុ</li><li class="">៦១+ (កម្រិត ៣): +១០ ពិន្ទុ</li><li class="">៨១+ ឬជាប់កណ្តាលឆមាស (កម្រិត ៤): +១៥ ពិន្ទុ</li><li class="">ជាប់រួម · បញ្ចប់កម្រិត ៥: +២០ ពិន្ទុ</li><li class="">ចប់សាកលវិទ្យាល័យកូរ៉េក្នុង ៣ ឆ្នាំ ភាសាកូរ៉េល្អ៖ ជាប់កណ្តាលឆមាស ឬដំបូង ៨១+ (កម្រិត ៥) ត្រូវលើកលែងប្រព័ន្ធពិន្ទុ និងឯកសារហិរញ្ញវត្ថុ</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>កម្មករជំនាញ (E-7-4 · E-7-4R)</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">ក្នុង ៣០០ ពិន្ទុ ត្រូវមានភាសាកូរ៉េយ៉ាងតិច ៥០ ពិន្ទុ</li><li class="">ដំបូង ៤១–៦០ (បញ្ចប់កម្រិត ២): ៥០ ពិន្ទុ</li><li class="">៦១–៨០ (កម្រិត ៣): ៨០ ពិន្ទុ</li><li class="">៨១+ (បញ្ចប់កម្រិត ៤ · ជាប់កណ្តាល): ១២០ ពិន្ទុ — ខ្ពស់បំផុត</li><li class="">បញ្ចប់កម្រិត ១ រាប់ជា ‘ខិតខំរៀន’ ពេលបន្តទិដ្ឋាការ</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>ជនបរទេសពូកែ (ប្រព័ន្ធពិន្ទុ)</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">៨០ ក្នុង ១៧០ ពិន្ទុ</li><li class="warn">⚠️ មិនយកពិន្ទុដំបូង — យកតែការបញ្ចប់កម្រិត</li><li class="">កម្រិត ១: ៣ · កម្រិត ២: ៥ · កម្រិត ៣: ១០ · កម្រិត ៤: ១៥ ពិន្ទុ</li><li class="">កម្រិត ៥: ២០ ពិន្ទុ + បន្ថែម ១០ = អតិបរមា ៣០ ពិន្ទុ</li><li class="">ជាប់កណ្តាល = បញ្ចប់កម្រិត ៤ បាន ១៥ ពិន្ទុ</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>ជនបរទេសពូកែតាមតំបន់</b><span class="need bo">ពិន្ទុ + បញ្ចប់កម្រិត</span></div><ul><li class="">បន្ធូរលក្ខខណ្ឌពី ៣ សីហា ២០២៦</li><li class="">តេស្តដំបូងបានកម្រិត ៤ ឡើងទៅ (៦១+)</li><li class="">ឬបញ្ចប់កម្រិត ៣ ឡើងទៅ</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>ស្ថានភាពស្នាក់នៅរយៈពេលវែង</b><span class="need bo">ពិន្ទុ + បញ្ចប់កម្រិត</span></div><ul><li class="">ពិន្ទុដំបូង ៨១+</li><li class="">ឬបញ្ចប់កម្រិត ៤ ឡើងទៅ</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>ជនជាតិកូរ៉េនៅក្រៅប្រទេស</b><span class="need bo">ពិន្ទុ + បញ្ចប់កម្រិត</span></div><ul><li class="">ដំបូង ២១+ ឬបញ្ចប់កម្រិត ១ ឡើងទៅ</li><li class="">ផ្តល់រយៈពេលអតិបរមា ៣ ឆ្នាំ</li><li class="">ប្រកាសដំឡើងជាកម្រិត ២ ក្នុងឆ្នាំ ២០២៧ និងកម្រិត ៣ ក្នុងឆ្នាំ ២០២៩</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>ជនអន្តោប្រវេសន៍អាពាហ៍ពិពាហ៍</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់កម្រិត ២ ឡើងទៅ (ក្នុង ២ ឆ្នាំ)</li><li class="">គ្មានវិធានយកតែពិន្ទុដំបូង</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>និស្សិតធ្វើការក្រៅម៉ោង (សញ្ញាបត្របច្ចេកទេស, ឆ្នាំ ១–២)</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់កម្រិត ៣ ឡើងទៅ</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>ស្ថាបនិកបច្ចេកវិទ្យា (ប្រព័ន្ធពិន្ទុ)</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់កម្រិត ៣ ឡើងទៅ</li><li class="">+១០ ពិន្ទុ ក្នុងប្រព័ន្ធពិន្ទុ</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>ឪពុកម្តាយកុមារស្នាក់នៅរយៈពេលវែង</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">មួយក្នុងចំណោមវគ្គបណ្តុះបណ្តាល ២ ដែលឪពុកម្តាយត្រូវរៀន តាមវិធានការការពារសិទ្ធិសិក្សាកុមារ</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>លំនៅអចិន្ត្រៃយ៍</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់វគ្គមូលដ្ឋានកម្រិត ៥ (៧០ ម៉ោង)</li><li class="">ឬជាប់ការវាយតម្លៃរួម ៦០+ ពិន្ទុ</li><li class="">ដំបូង ៨៥+ អាចប្រឡងរួមដោយមិនចាំបាច់រៀន (តែ PBT)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>សញ្ជាតិ</b><span class="need cm">ត្រូវបញ្ចប់កម្រិត</span></div><ul><li class="">បញ្ចប់កម្រិត ៥ ទាំងអស់ (៧០ + ៣០ = ១០០ ម៉ោង)</li><li class="">ជាប់ការវាយតម្លៃរួមសម្រាប់សញ្ជាតិ (ប្រឡង CBT បាន)</li><li class="">ជាប់ហើយ លើកលែងការសម្ភាសន៍សញ្ជាតិ</li></ul></div></div>
   </section>
 
+  <section class="panel" id="tab-3" role="tabpanel" aria-labelledby="tabbtn-3" data-panel="3" hidden>
   <section class="card"><h2><span class="n">3</span>៤ ចំណុចដែលងាយច្រឡំ</h2><details><summary>បាន ៨១ ពិន្ទុដំបូង តើ F-2-7 បាន ៣០ ពិន្ទុទេ?</summary><p>មិនបានទេ។ F-2-7 មិនយកពិន្ទុ យកតែការបញ្ចប់កម្រិត។ មិនរៀន = ០ ពិន្ទុ។ ៨១ ពិន្ទុ គ្រាន់តែជាការកំណត់កម្រិត ៥។</p></details><details><summary>ជាប់កណ្តាលឆមាស ទទួលស្គាល់ដល់ណា?</summary><p>រាប់ជាបញ្ចប់កម្រិត ៤ — E-7-4 ភាសាកូរ៉េ ១២០, F-2-7 ១៥, D-10-1 +១៥ ពិន្ទុ។</p></details><details><summary>ប្រឡងតែមិនរៀន?</summary><p>បានចំពោះទិដ្ឋាការដែលយកពិន្ទុ (F-4 · F-2-R · F-2-99)។ ប៉ុន្តែ F-2-7 · F-6 · D-2 · D-8-4 · E-7-4 បើគ្មានកំណត់ត្រាបញ្ចប់កម្រិត មិនរាប់ទេ។</p></details><details><summary>ពិន្ទុដំបូងហួស ២ ឆ្នាំ?</summary><p>ត្រូវប្រឡងឡើងវិញ។ ចំណែកកម្រិតដែលបានបញ្ចប់ហើយ គ្មានថ្ងៃផុតកំណត់។</p></details></section>
 
   <section class="card"><h2><span class="n">4</span>ថ្លៃប្រឡង និងការចុះឈ្មោះ</h2>
@@ -163,6 +186,7 @@ body{line-height:1.88}
   </section>
 
   <section class="card"><h2><span class="n">5</span>ចំណុចត្រូវប្រយ័ត្ន</h2><ul class="ticks"><li>F-2-7 មិនយកពិន្ទុដំបូងទេ ត្រូវមានកំណត់ត្រាបញ្ចប់កម្រិត។</li><li>ជាប់កណ្តាលឆមាស = ‘បញ្ចប់កម្រិត ៤’។ E-7-4 ដែលត្រូវការពិន្ទុខ្ពស់បំផុត ត្រូវបញ្ចប់កម្រិត ៤ (ឬដំបូង ៨១+)។</li><li>ការវាយតម្លៃរួមសម្រាប់លំនៅអចិន្ត្រៃយ៍ ធ្វើតែជាក្រដាស (PBT) មិនអាចប្រឡងដោយ CBT។</li><li>សញ្ជាតិត្រូវបញ្ចប់កម្រិត ៥ ទាំងអស់ (៧០ + ៣០ = ១០០ ម៉ោង) ហើយការវាយតម្លៃរួមសម្រាប់សញ្ជាតិ ប្រឡងដោយ CBT បាន។</li><li>លក្ខខណ្ឌ F-4 នឹងឡើងជាកម្រិត ២ ក្នុង ២០២៧ និងកម្រិត ៣ ក្នុង ២០២៩។</li><li>ការបញ្ចប់កម្រិតគ្មានថ្ងៃផុតកំណត់ តែពិន្ទុដំបូងត្រូវប្រឡងឡើងវិញពេលគ្រប់ ២ ឆ្នាំ។</li></ul></section>
+  </section>
 </main>
 <section class="promo"><a href="https://m.me/61596826095438" target="_blank" rel="noopener">
   <span class="pt">សួរតាម Messenger ថាទិដ្ឋាការរបស់អ្នកត្រូវការពិន្ទុ និងកម្រិតណា</span>
@@ -170,6 +194,35 @@ body{line-height:1.88}
 </a></section>
 <footer><b>ច្បាប់ និងអន្តោប្រវេសន៍កូរ៉េ · ១០ ភាសា</b><br>ប្រភព៖ សេចក្ដីជូនដំណឹងក្រសួងយុត្តិធម៌ និងសៀវភៅណែនាំ Hi Korea ខែវិច្ឆិកា ២០២៦។</footer>
 <script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs .tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var bar=document.querySelector('.tabs');
+  function show(id){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i].getAttribute('data-tab')===id;
+      tabs[i].classList.toggle('on',on);
+      tabs[i].setAttribute('aria-selected',on?'true':'false');
+      tabs[i].tabIndex=on?0:-1;
+    }
+    for(var j=0;j<panels.length;j++){
+      var vis=panels[j].getAttribute('data-panel')===id;
+      panels[j].hidden=!vis;
+    }
+    if(bar&&bar.getBoundingClientRect().top<0){window.scrollTo(0,bar.getBoundingClientRect().top+window.pageYOffset-6);}
+  }
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){show(this.getAttribute('data-tab'));});
+    tabs[i].addEventListener('keydown',function(e){
+      var k=e.key,idx=tabs.indexOf(this),next=null;
+      if(k==='ArrowRight'||k==='ArrowDown'){next=tabs[(idx+1)%tabs.length];}
+      else if(k==='ArrowLeft'||k==='ArrowUp'){next=tabs[(idx-1+tabs.length)%tabs.length];}
+      else if(k==='Home'){next=tabs[0];}
+      else if(k==='End'){next=tabs[tabs.length-1];}
+      if(next){e.preventDefault();next.focus();show(next.getAttribute('data-tab'));}
+    });
+  }
+})();
 (function(){
   var btns=document.querySelectorAll('.filters button');
   var cards=document.querySelectorAll('.vz');

@@ -46,6 +46,18 @@ main{max-width:960px;margin:0 auto;padding:14px 12px 8px}
 .facts .f{background:#fff;border:1px solid var(--border);border-radius:14px;padding:11px 6px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05)}
 .facts .f b{display:block;font-size:clamp(15px,4vw,19px);font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.25}
 .facts .f span{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.3}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 13px;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 7px;box-shadow:0 7px 12px -10px rgba(15,23,42,.35)}
+.tabs .tab{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:8px 5px 9px;color:var(--navy);box-shadow:0 3px 12px rgba(15,23,42,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .1s;min-height:56px}
+.tabs .tab .tn{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e2e8f0;color:#334155;font-size:11.5px;font-weight:800;line-height:1;flex:0 0 auto}
+.tabs .tab .tl{font-size:12.2px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all;text-align:center}
+.tabs .tab:hover{border-color:#94a3b8}
+.tabs .tab:active{transform:translateY(1px)}
+.tabs .tab:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.tabs .tab.on{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(11,19,43,.24)}
+.tabs .tab.on .tn{background:var(--gold);color:var(--navy)}
+.tabs .tab.on .tl{color:var(--gold)}
+@media(min-width:620px){.tabs .tab{flex-direction:row;gap:8px;min-height:0;padding:11px 10px}.tabs .tab .tl{font-size:14px}}
+.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px 15px 17px;margin-bottom:13px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
 .card h2{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:16.5px;font-weight:800;line-height:1.4}
 .card h2 .n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -131,6 +143,13 @@ footer b{color:#334155}
     <div class="f"><b>2 taon</b><span>Bisa ng placement score</span></div>
   </div>
 
+  <nav class="tabs" role="tablist" aria-label="Mga tab ng visa, test at bayad">
+    <button type="button" class="tab on" role="tab" id="tabbtn-1" aria-controls="tab-1" aria-selected="true" data-tab="1"><span class="tn">1</span><span class="tl">Visa · puntos</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-2" aria-controls="tab-2" aria-selected="false" tabindex="-1" data-tab="2"><span class="tn">2</span><span class="tl">3 uri ng test</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-3" aria-controls="tab-3" aria-selected="false" tabindex="-1" data-tab="3"><span class="tn">3</span><span class="tl">Q&amp;A · bayad</span></button>
+  </nav>
+
+  <section class="panel" id="tab-1" role="tabpanel" aria-labelledby="tabbtn-1" data-panel="1">
   <section class="split"><h2><span class="ic">!</span>Tingnan muna ito — puntos ba o natapos na antas?</h2>
     <div class="two">
       <div class="box a"><b>Puntos lang ng placement ang tinatanggap</b><i>Tinatanggap ang puntos</i><span>F-4 · F-2-R · F-2-99 — sapat na ang puntos ng placement (o ang antas na itinalaga nito).</span></div>
@@ -139,19 +158,23 @@ footer b{color:#334155}
     <p>Ang placement score ay may bisa na 2 taon. Ang natapos na antas, kapag kinilala, ay walang expiry. Kung puro pagsusulit lang at walang klase, 0 puntos sa F-2-7.</p>
   </section>
 
-  <section class="card"><h2><span class="n">1</span>Ang tatlong CBT test — ano ang ibinibigay ng bawat isa</h2>
+  <section class="card"><h2><span class="n">1</span>Tingnan ayon sa iyong visa</h2>
+    <p>Pindutin ang visa para makita lang ang puntos at kondisyon nito. Pindutin ang Lahat para makita ang lahat.</p>
+    <div class="filters"><button class="on" data-f="all">Lahat</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
+    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Visa sa paghahanap ng trabaho (points system)</b><span class="need bo">Puntos + pagtatapos</span></div><ul><li class="">60 sa 190 puntos (80+ para sa 21 bansa sa listahan)</li><li class="">Placement 41+ (natapos ang antas 2): +5 puntos</li><li class="">61+ (antas 3): +10 puntos</li><li class="">81+ o pasado sa mid-term (antas 4): +15 puntos</li><li class="">Pasado sa final · natapos ang antas 5: +20 puntos</li><li class="">Nagtapos sa unibersidad sa Korea sa loob ng 3 taon, mahusay sa Korean: pasado sa mid-term o placement 81+ (antas 5) ay exempted sa points system at financial documents</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Skilled worker (E-7-4 · E-7-4R)</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Kailangan ng hindi bababa sa 50 puntos sa Korean sa 300</li><li class="">Placement 41–60 (natapos ang antas 2): 50 puntos</li><li class="">61–80 (antas 3): 80 puntos</li><li class="">81+ (natapos ang antas 4 · pasado sa mid-term): 120 puntos — pinakamataas</li><li class="">Ang natapos na antas 1 ay kinikilalang pagsisikap sa pag-aaral kapag nag-renew</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Mahusay na talento (points system)</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">80 sa 170 puntos</li><li class="warn">⚠️ HINDI tinatanggap ang placement score — natapos na antas lang</li><li class="">Antas 1: 3 · antas 2: 5 · antas 3: 10 · antas 4: 15 puntos</li><li class="">Antas 5: 20 puntos + hiwalay na 10 = hanggang 30 puntos</li><li class="">Pasado sa mid-term = natapos ang antas 4, 15 puntos</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Mahusay na talento sa rehiyon</b><span class="need bo">Puntos + pagtatapos</span></div><ul><li class="">Pinaluwag ang kondisyon noong 3 Ago 2026</li><li class="">Placement antas 4 pataas (61+)</li><li class="">O natapos ang antas 3 pataas</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Mahabang paninirahan</b><span class="need bo">Puntos + pagtatapos</span></div><ul><li class="">Placement 81+</li><li class="">O natapos ang antas 4 pataas</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Korean sa ibang bansa</b><span class="need bo">Puntos + pagtatapos</span></div><ul><li class="">Placement 21+ o natapos ang antas 1 pataas</li><li class="">Hanggang 3 taon</li><li class="">Inanunsyo ang pagtaas sa antas 2 sa 2027 at antas 3 sa 2029</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Marriage immigrant</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang antas 2 pataas (sa loob ng 2 taon)</li><li class="">Walang probisyong tumatanggap ng placement score lang</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Part-time ng estudyante (associate degree, 1–2 taon ng bachelor)</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang antas 3 pataas</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Tech startup (points system)</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang antas 3 pataas</li><li class="">+10 puntos sa points system</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Magulang ng batang pangmatagalang residente</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Isa sa dalawang mandatoryong kurso para sa magulang sa ilalim ng proteksyon ng karapatang mag-aral ng bata</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>Permanenteng paninirahan</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang basic course ng antas 5 (70 oras)</li><li class="">O pasado sa final test na 60+</li><li class="">Sa placement 85+, puwedeng kumuha ng final test nang walang klase (PBT lang)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Naturalisasyon</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang buong antas 5 (70 + 30 = 100 oras)</li><li class="">Pasado sa final test para sa naturalisasyon (puwedeng CBT)</li><li class="">Kapag pasado, exempted sa interview para sa naturalisasyon</li></ul></div></div>
+  </section>
+  </section>
+
+  <section class="panel" id="tab-2" role="tabpanel" aria-labelledby="tabbtn-2" data-panel="2" hidden>
+  <section class="card"><h2><span class="n">2</span>Ang tatlong CBT test — ano ang ibinibigay ng bawat isa</h2>
     <p>Tatlo ang pagsusulit sa KIIP na may magkaibang layunin. Tig-38,000 won ang bawat isa at sa kiiptest.org ang rehistro.</p>
     <div class="evs"><div class="ev e1"><div class="evh"><span class="tag">Placement</span><b>Nagtatakda ng antas</b><span class="fee">38,000</span></div><ul class="ticks"><li>Ang puntos na 0–100 ang nagtatakda ng antas 0–5.</li><li>May bisa ang puntos nang 2 taon.</li><li>Sa 85 pataas, puwedeng kunin ang final test para sa permanenteng paninirahan sa loob ng 2 taon nang walang klase.</li><li>Sa 81 pataas, itinatakda sa antas 5.</li></ul></div><div class="ev e2"><div class="evh"><span class="tag">Mid-term</span><b>Kinikilala ang pagtatapos ng antas 4</b><span class="fee">38,000</span></div><ul class="ticks"><li>Kinukuha pagkatapos tapusin ang antas 4.</li><li>Sa 60 pataas, kinikilalang natapos ang antas 4.</li><li>Walang expiry ang pagkakakilalang ito.</li><li>Ginagawa ang CBT tuwing Lunes at Biyernes sa huling 4 na linggo ng semester.</li></ul></div><div class="ev e3"><div class="evh"><span class="tag">Final</span><b>Pagkatapos ng antas 5</b><span class="fee">38,000</span></div><ul class="ticks"><li>Kinukuha pagkatapos ng antas 5; 60 pataas ang pasado.</li><li>Para sa permanenteng paninirahan, papel (PBT) lamang.</li><li>Para sa naturalisasyon, puwedeng PBT o CBT.</li><li>Kapag pasado, exempted sa basic knowledge para sa paninirahan o sa interview para sa naturalisasyon.</li></ul></div></div>
     <table><thead><tr><th>Placement score</th><th>Antas na itinalaga</th><th>Ano ang kaya ng puntos na ito</th></tr></thead><tbody><tr><td class="sc">0–2</td><td class="lv">Antas 0</td><td>Kulang sa 3 sa speaking, antas 0</td></tr><tr><td class="sc">3–20</td><td class="lv">Antas 1</td><td>Kailangan ng F-4 ang 21 pataas</td></tr><tr><td class="sc">21–40</td><td class="lv">Antas 2</td><td>Kondisyon ng F-4 · F-6 ay kailangang natapos ang antas 2</td></tr><tr><td class="sc">41–60</td><td class="lv">Antas 3</td><td>D-10-1 +5 · E-7-4 50 · kondisyon ng antas sa F-2-R</td></tr><tr><td class="sc">61–80</td><td class="lv">Antas 4</td><td>D-10-1 +10 · E-7-4 80 · F-2-R naitalaga</td></tr><tr><td class="sc">81–100</td><td class="lv">Antas 5</td><td>F-2-99 · E-7-4 120 · D-10-1 +15</td></tr></tbody></table>
     <p class="note">May bisa ang placement score nang 2 taon, at sapat lang ang puntos para sa F-4 (21+) · F-2-R (61+) · F-2-99 (81+).</p>
   </section>
-
-  <section class="card"><h2><span class="n">2</span>Tingnan ayon sa iyong visa</h2>
-    <p>Pindutin ang visa para makita lang ang puntos at kondisyon nito. Pindutin ang Lahat para makita ang lahat.</p>
-    <div class="filters"><button class="on" data-f="all">Lahat</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
-    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Visa sa paghahanap ng trabaho (points system)</b><span class="need bo">Puntos + pagtatapos</span></div><ul><li class="">60 sa 190 puntos (80+ para sa 21 bansa sa listahan)</li><li class="">Placement 41+ (natapos ang antas 2): +5 puntos</li><li class="">61+ (antas 3): +10 puntos</li><li class="">81+ o pasado sa mid-term (antas 4): +15 puntos</li><li class="">Pasado sa final · natapos ang antas 5: +20 puntos</li><li class="">Nagtapos sa unibersidad sa Korea sa loob ng 3 taon, mahusay sa Korean: pasado sa mid-term o placement 81+ (antas 5) ay exempted sa points system at financial documents</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Skilled worker (E-7-4 · E-7-4R)</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Kailangan ng hindi bababa sa 50 puntos sa Korean sa 300</li><li class="">Placement 41–60 (natapos ang antas 2): 50 puntos</li><li class="">61–80 (antas 3): 80 puntos</li><li class="">81+ (natapos ang antas 4 · pasado sa mid-term): 120 puntos — pinakamataas</li><li class="">Ang natapos na antas 1 ay kinikilalang pagsisikap sa pag-aaral kapag nag-renew</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Mahusay na talento (points system)</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">80 sa 170 puntos</li><li class="warn">⚠️ HINDI tinatanggap ang placement score — natapos na antas lang</li><li class="">Antas 1: 3 · antas 2: 5 · antas 3: 10 · antas 4: 15 puntos</li><li class="">Antas 5: 20 puntos + hiwalay na 10 = hanggang 30 puntos</li><li class="">Pasado sa mid-term = natapos ang antas 4, 15 puntos</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Mahusay na talento sa rehiyon</b><span class="need bo">Puntos + pagtatapos</span></div><ul><li class="">Pinaluwag ang kondisyon noong 3 Ago 2026</li><li class="">Placement antas 4 pataas (61+)</li><li class="">O natapos ang antas 3 pataas</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Mahabang paninirahan</b><span class="need bo">Puntos + pagtatapos</span></div><ul><li class="">Placement 81+</li><li class="">O natapos ang antas 4 pataas</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Korean sa ibang bansa</b><span class="need bo">Puntos + pagtatapos</span></div><ul><li class="">Placement 21+ o natapos ang antas 1 pataas</li><li class="">Hanggang 3 taon</li><li class="">Inanunsyo ang pagtaas sa antas 2 sa 2027 at antas 3 sa 2029</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Marriage immigrant</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang antas 2 pataas (sa loob ng 2 taon)</li><li class="">Walang probisyong tumatanggap ng placement score lang</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Part-time ng estudyante (associate degree, 1–2 taon ng bachelor)</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang antas 3 pataas</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Tech startup (points system)</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang antas 3 pataas</li><li class="">+10 puntos sa points system</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Magulang ng batang pangmatagalang residente</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Isa sa dalawang mandatoryong kurso para sa magulang sa ilalim ng proteksyon ng karapatang mag-aral ng bata</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>Permanenteng paninirahan</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang basic course ng antas 5 (70 oras)</li><li class="">O pasado sa final test na 60+</li><li class="">Sa placement 85+, puwedeng kumuha ng final test nang walang klase (PBT lang)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Naturalisasyon</b><span class="need cm">Kailangang tapusin</span></div><ul><li class="">Natapos ang buong antas 5 (70 + 30 = 100 oras)</li><li class="">Pasado sa final test para sa naturalisasyon (puwedeng CBT)</li><li class="">Kapag pasado, exempted sa interview para sa naturalisasyon</li></ul></div></div>
   </section>
 
+  <section class="panel" id="tab-3" role="tabpanel" aria-labelledby="tabbtn-3" data-panel="3" hidden>
   <section class="card"><h2><span class="n">3</span>Apat na madaling malito</h2><details><summary>Nakakuha ako ng 81 sa placement — may 30 puntos ba ako sa F-2-7?</summary><p>Wala. Hindi tumatanggap ng puntos ang F-2-7, natapos na antas lang. Kung walang klase, 0 puntos. Ang 81 ay pagtatalaga lang sa antas 5.</p></details><details><summary>Hanggang saan ang ibinibigay ng pasado sa mid-term?</summary><p>Kinikilalang natapos ang antas 4: 120 puntos sa Korean para sa E-7-4, 15 puntos sa F-2-7, +15 sa D-10-1.</p></details><details><summary>Kung puro pagsusulit lang at walang klase?</summary><p>Gumagana sa visa na tumatanggap ng puntos (F-4 · F-2-R · F-2-99). Pero sa F-2-7 · F-6 · D-2 · D-8-4 · E-7-4, hindi binibilang nang walang rekord ng pagtatapos.</p></details><details><summary>Kung lumampas ng 2 taon ang placement score?</summary><p>Kailangang kumuha muli. Ang natapos na antas ay hindi nag-expire.</p></details></section>
 
   <section class="card"><h2><span class="n">4</span>Bayad at rehistro</h2>
@@ -160,6 +183,7 @@ footer b{color:#334155}
   </section>
 
   <section class="card"><h2><span class="n">5</span>Mga dapat tandaan</h2><ul class="ticks"><li>Hindi tinatanggap ng F-2-7 ang placement score. Kailangan ng rekord na natapos ang antas.</li><li>Ang pasado sa mid-term ay ‘natapos ang antas 4’. Ang E-7-4 na nangangailangan ng pinakamataas na puntos ay kailangang natapos ang antas 4 (o placement 81+).</li><li>Ang final test para sa permanenteng paninirahan ay papel (PBT) lamang, hindi CBT.</li><li>Para sa naturalisasyon kailangang tapusin ang buong antas 5 (70 + 30 = 100 oras); puwedeng CBT ang final test.</li><li>Ang kondisyon ng F-4 ay tataas sa antas 2 sa 2027 at antas 3 sa 2029.</li><li>Walang expiry ang natapos na antas, pero ang placement score ay kailangang kunin muli pagkalipas ng 2 taon.</li></ul></section>
+  </section>
 </main>
 <section class="promo"><a href="https://m.me/61596826095438" target="_blank" rel="noopener">
   <span class="pt">Itanong sa Messenger kung anong puntos at antas ang kailangan ng iyong visa</span>
@@ -167,6 +191,35 @@ footer b{color:#334155}
 </a></section>
 <footer><b>Batas at Imigrasyon ng Korea · 10 wika</b><br>Pinagmulan: abiso ng Ministry of Justice at manwal ng Hi Korea noong Nobyembre 2026.</footer>
 <script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs .tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var bar=document.querySelector('.tabs');
+  function show(id){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i].getAttribute('data-tab')===id;
+      tabs[i].classList.toggle('on',on);
+      tabs[i].setAttribute('aria-selected',on?'true':'false');
+      tabs[i].tabIndex=on?0:-1;
+    }
+    for(var j=0;j<panels.length;j++){
+      var vis=panels[j].getAttribute('data-panel')===id;
+      panels[j].hidden=!vis;
+    }
+    if(bar&&bar.getBoundingClientRect().top<0){window.scrollTo(0,bar.getBoundingClientRect().top+window.pageYOffset-6);}
+  }
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){show(this.getAttribute('data-tab'));});
+    tabs[i].addEventListener('keydown',function(e){
+      var k=e.key,idx=tabs.indexOf(this),next=null;
+      if(k==='ArrowRight'||k==='ArrowDown'){next=tabs[(idx+1)%tabs.length];}
+      else if(k==='ArrowLeft'||k==='ArrowUp'){next=tabs[(idx-1+tabs.length)%tabs.length];}
+      else if(k==='Home'){next=tabs[0];}
+      else if(k==='End'){next=tabs[tabs.length-1];}
+      if(next){e.preventDefault();next.focus();show(next.getAttribute('data-tab'));}
+    });
+  }
+})();
 (function(){
   var btns=document.querySelectorAll('.filters button');
   var cards=document.querySelectorAll('.vz');

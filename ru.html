@@ -46,6 +46,18 @@ main{max-width:960px;margin:0 auto;padding:14px 12px 8px}
 .facts .f{background:#fff;border:1px solid var(--border);border-radius:14px;padding:11px 6px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05)}
 .facts .f b{display:block;font-size:clamp(15px,4vw,19px);font-weight:800;color:var(--navy);letter-spacing:-.3px;line-height:1.25}
 .facts .f span{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.3}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 13px;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 7px;box-shadow:0 7px 12px -10px rgba(15,23,42,.35)}
+.tabs .tab{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:8px 5px 9px;color:var(--navy);box-shadow:0 3px 12px rgba(15,23,42,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .1s;min-height:56px}
+.tabs .tab .tn{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e2e8f0;color:#334155;font-size:11.5px;font-weight:800;line-height:1;flex:0 0 auto}
+.tabs .tab .tl{font-size:12.2px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all;text-align:center}
+.tabs .tab:hover{border-color:#94a3b8}
+.tabs .tab:active{transform:translateY(1px)}
+.tabs .tab:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.tabs .tab.on{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(11,19,43,.24)}
+.tabs .tab.on .tn{background:var(--gold);color:var(--navy)}
+.tabs .tab.on .tl{color:var(--gold)}
+@media(min-width:620px){.tabs .tab{flex-direction:row;gap:8px;min-height:0;padding:11px 10px}.tabs .tab .tl{font-size:14px}}
+.panel[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px 15px 17px;margin-bottom:13px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
 .card h2{display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:16.5px;font-weight:800;line-height:1.4}
 .card h2 .n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -131,6 +143,13 @@ footer b{color:#334155}
     <div class="f"><b>2 года</b><span>Срок действия балла</span></div>
   </div>
 
+  <nav class="tabs" role="tablist" aria-label="Вкладки: виза, экзамен, оплата">
+    <button type="button" class="tab on" role="tab" id="tabbtn-1" aria-controls="tab-1" aria-selected="true" data-tab="1"><span class="tn">1</span><span class="tl">Виза и баллы</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-2" aria-controls="tab-2" aria-selected="false" tabindex="-1" data-tab="2"><span class="tn">2</span><span class="tl">3 экзамена</span></button>
+    <button type="button" class="tab" role="tab" id="tabbtn-3" aria-controls="tab-3" aria-selected="false" tabindex="-1" data-tab="3"><span class="tn">3</span><span class="tl">Вопросы и оплата</span></button>
+  </nav>
+
+  <section class="panel" id="tab-1" role="tabpanel" aria-labelledby="tabbtn-1" data-panel="1">
   <section class="split"><h2><span class="ic">!</span>Начните с этого — балл или пройденный уровень?</h2>
     <div class="two">
       <div class="box a"><b>Принимается только балл предварительного теста</b><i>Балл принимается</i><span>F-4 · F-2-R · F-2-99 — достаточно балла (или уровня, который он назначает).</span></div>
@@ -139,19 +158,23 @@ footer b{color:#334155}
     <p>Балл предварительного теста действует 2 года. Пройденный уровень после признания срока не имеет. Если только сдать тест и не ходить на занятия, для F-2-7 это 0 баллов.</p>
   </section>
 
-  <section class="card"><h2><span class="n">1</span>Три теста CBT — что каждый даёт</h2>
+  <section class="card"><h2><span class="n">1</span>Проверьте по своей визе</h2>
+    <p>Нажмите на визу, чтобы увидеть только её условия по баллам и уровням. Нажмите «Все», чтобы увидеть всё.</p>
+    <div class="filters"><button class="on" data-f="all">Все</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
+    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Виза для поиска работы (балльная)</b><span class="need bo">Балл + уровень</span></div><ul><li class="">60 из 190 баллов (гражданам 21 страны из перечня — 80+)</li><li class="">Предварительный 41+ (2 уровень пройден): +5 баллов</li><li class="">61+ (3 уровень): +10 баллов</li><li class="">81+ или сдача промежуточного (4 уровень): +15 баллов</li><li class="">Сдача итогового · 5 уровень пройден: +20 баллов</li><li class="">Окончившим корейский вуз не более 3 лет назад при хорошем корейском: сдача промежуточного или 81+ (5 уровень) освобождает от балльной системы и документов о финансах</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Квалифицированный работник (E-7-4 · E-7-4R)</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Из 300 баллов минимум 50 за корейский язык обязательны</li><li class="">Предварительный 41–60 (2 уровень): 50 баллов</li><li class="">61–80 (3 уровень): 80 баллов</li><li class="">81+ (4 уровень пройден · промежуточный сдан): 120 баллов — максимум</li><li class="">Пройденный 1 уровень при продлении считается усилием в учёбе</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Выдающиеся специалисты (балльная)</b><span class="need cm">Нужен уровень</span></div><ul><li class="">80 из 170 баллов</li><li class="warn">⚠️ Баллы предварительного теста НЕ принимаются — только пройденные уровни</li><li class="">1 уровень: 3 · 2 уровень: 5 · 3 уровень: 10 · 4 уровень: 15 баллов</li><li class="">5 уровень: 20 баллов + отдельные 10 = до 30 баллов</li><li class="">Сдача промежуточного = 4 уровень пройден, 15 баллов</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Региональные выдающиеся специалисты</b><span class="need bo">Балл + уровень</span></div><ul><li class="">Условия смягчены с 3 августа 2026</li><li class="">Предварительный тест — 4 уровень и выше (61+)</li><li class="">Или пройден 3 уровень и выше</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Долгосрочное проживание</b><span class="need bo">Балл + уровень</span></div><ul><li class="">Предварительный тест 81+</li><li class="">Или пройден 4 уровень и выше</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Зарубежные корейцы</b><span class="need bo">Балл + уровень</span></div><ul><li class="">Предварительный 21+ или пройден 1 уровень и выше</li><li class="">Даётся до 3 лет</li><li class="">Объявлено повышение до 2 уровня в 2027 и 3 уровня в 2029</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Брачный иммигрант</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден 2 уровень и выше (в течение 2 лет)</li><li class="">Нормы, где принимается только балл, нет</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Подработка студента (колледж, 1–2 курс бакалавриата)</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден 3 уровень и выше</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Технологический стартап (балльная)</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден 3 уровень и выше</li><li class="">+10 баллов в балльной системе</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Родитель ребёнка на длительном пребывании</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Один из двух обязательных курсов для родителей по защите права ребёнка на образование</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>ПМЖ</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден базовый курс 5 уровня (70 часов)</li><li class="">Или сдан итоговый тест с 60+ баллами</li><li class="">С 85+ баллами можно сдать итоговый тест без занятий (только PBT)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Натурализация</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден весь 5 уровень (базовый 70 + продвинутый 30 = 100 часов)</li><li class="">Сдан итоговый тест для натурализации (можно CBT)</li><li class="">Сдача освобождает от собеседования</li></ul></div></div>
+  </section>
+  </section>
+
+  <section class="panel" id="tab-2" role="tabpanel" aria-labelledby="tabbtn-2" data-panel="2" hidden>
+  <section class="card"><h2><span class="n">2</span>Три теста CBT — что каждый даёт</h2>
     <p>У KIIP три теста с разными целями. Каждый стоит 38 000 вон, регистрация на kiiptest.org.</p>
     <div class="evs"><div class="ev e1"><div class="evh"><span class="tag">Предварительный</span><b>Placement · распределение по уровням</b><span class="fee">38,000</span></div><ul class="ticks"><li>Балл 0–100 определяет уровень 0–5.</li><li>Балл действует 2 года.</li><li>С 85 баллами можно в течение 2 лет сдать итоговый тест для ПМЖ без занятий.</li><li>С 81 балла назначается 5 уровень.</li></ul></div><div class="ev e2"><div class="evh"><span class="tag">Промежуточный</span><b>Mid-term · зачёт 4 уровня</b><span class="fee">38,000</span></div><ul class="ticks"><li>Сдаётся после окончания 4 уровня.</li><li>60 баллов и выше — 4 уровень считается пройденным.</li><li>Это признание не имеет срока действия.</li><li>CBT проводится по понедельникам и пятницам в последние 4 недели семестра.</li></ul></div><div class="ev e3"><div class="evh"><span class="tag">Итоговый</span><b>Final · после 5 уровня</b><span class="fee">38,000</span></div><ul class="ticks"><li>Сдаётся после 5 уровня; 60 баллов и выше — сдано.</li><li>Для ПМЖ проводится только бумажный тест (PBT).</li><li>Для натурализации можно сдавать и PBT, и CBT.</li><li>Сдача освобождает от базовых знаний для ПМЖ или от собеседования при натурализации.</li></ul></div></div>
     <table><thead><tr><th>Балл теста</th><th>Назначенный уровень</th><th>Что даёт этот балл</th></tr></thead><tbody><tr><td class="sc">0–2</td><td class="lv">0 уровень</td><td>Меньше 3 баллов за устную часть — 0 уровень</td></tr><tr><td class="sc">3–20</td><td class="lv">1 уровень</td><td>Для F-4 нужно 21 и выше</td></tr><tr><td class="sc">21–40</td><td class="lv">2 уровень</td><td>Требование F-4 · для F-6 нужен 2 уровень</td></tr><tr><td class="sc">41–60</td><td class="lv">3 уровень</td><td>D-10-1 +5 баллов · E-7-4 50 баллов · уровень для F-2-R</td></tr><tr><td class="sc">61–80</td><td class="lv">4 уровень</td><td>D-10-1 +10 баллов · E-7-4 80 баллов · распределение F-2-R</td></tr><tr><td class="sc">81–100</td><td class="lv">5 уровень</td><td>F-2-99 · E-7-4 120 баллов · D-10-1 +15 баллов</td></tr></tbody></table>
     <p class="note">Балл действует 2 года; только балла достаточно для F-4 (21+) · F-2-R (61+) · F-2-99 (81+).</p>
   </section>
-
-  <section class="card"><h2><span class="n">2</span>Проверьте по своей визе</h2>
-    <p>Нажмите на визу, чтобы увидеть только её условия по баллам и уровням. Нажмите «Все», чтобы увидеть всё.</p>
-    <div class="filters"><button class="on" data-f="all">Все</button><button data-f="D-10-1">D-10-1</button><button data-f="E-7-4">E-7-4</button><button data-f="F-2-7">F-2-7</button><button data-f="F-2-R">F-2-R</button><button data-f="F-2-99">F-2-99</button><button data-f="F-4">F-4</button><button data-f="F-6">F-6</button><button data-f="D-2">D-2</button><button data-f="D-8-4">D-8-4</button><button data-f="G-1">G-1</button><button data-f="F-5">F-5</button><button data-f="NAT">NAT</button></div>
-    <div class="visas"><div class="vz" data-v="D-10-1"><div class="vzh"><span class="code">D-10-1</span><b>Виза для поиска работы (балльная)</b><span class="need bo">Балл + уровень</span></div><ul><li class="">60 из 190 баллов (гражданам 21 страны из перечня — 80+)</li><li class="">Предварительный 41+ (2 уровень пройден): +5 баллов</li><li class="">61+ (3 уровень): +10 баллов</li><li class="">81+ или сдача промежуточного (4 уровень): +15 баллов</li><li class="">Сдача итогового · 5 уровень пройден: +20 баллов</li><li class="">Окончившим корейский вуз не более 3 лет назад при хорошем корейском: сдача промежуточного или 81+ (5 уровень) освобождает от балльной системы и документов о финансах</li></ul></div><div class="vz" data-v="E-7-4"><div class="vzh"><span class="code">E-7-4</span><b>Квалифицированный работник (E-7-4 · E-7-4R)</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Из 300 баллов минимум 50 за корейский язык обязательны</li><li class="">Предварительный 41–60 (2 уровень): 50 баллов</li><li class="">61–80 (3 уровень): 80 баллов</li><li class="">81+ (4 уровень пройден · промежуточный сдан): 120 баллов — максимум</li><li class="">Пройденный 1 уровень при продлении считается усилием в учёбе</li></ul></div><div class="vz" data-v="F-2-7"><div class="vzh"><span class="code">F-2-7</span><b>Выдающиеся специалисты (балльная)</b><span class="need cm">Нужен уровень</span></div><ul><li class="">80 из 170 баллов</li><li class="warn">⚠️ Баллы предварительного теста НЕ принимаются — только пройденные уровни</li><li class="">1 уровень: 3 · 2 уровень: 5 · 3 уровень: 10 · 4 уровень: 15 баллов</li><li class="">5 уровень: 20 баллов + отдельные 10 = до 30 баллов</li><li class="">Сдача промежуточного = 4 уровень пройден, 15 баллов</li></ul></div><div class="vz" data-v="F-2-R"><div class="vzh"><span class="code">F-2-R</span><b>Региональные выдающиеся специалисты</b><span class="need bo">Балл + уровень</span></div><ul><li class="">Условия смягчены с 3 августа 2026</li><li class="">Предварительный тест — 4 уровень и выше (61+)</li><li class="">Или пройден 3 уровень и выше</li></ul></div><div class="vz" data-v="F-2-99"><div class="vzh"><span class="code">F-2-99</span><b>Долгосрочное проживание</b><span class="need bo">Балл + уровень</span></div><ul><li class="">Предварительный тест 81+</li><li class="">Или пройден 4 уровень и выше</li></ul></div><div class="vz" data-v="F-4"><div class="vzh"><span class="code">F-4</span><b>Зарубежные корейцы</b><span class="need bo">Балл + уровень</span></div><ul><li class="">Предварительный 21+ или пройден 1 уровень и выше</li><li class="">Даётся до 3 лет</li><li class="">Объявлено повышение до 2 уровня в 2027 и 3 уровня в 2029</li></ul></div><div class="vz" data-v="F-6"><div class="vzh"><span class="code">F-6</span><b>Брачный иммигрант</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден 2 уровень и выше (в течение 2 лет)</li><li class="">Нормы, где принимается только балл, нет</li></ul></div><div class="vz" data-v="D-2"><div class="vzh"><span class="code">D-2</span><b>Подработка студента (колледж, 1–2 курс бакалавриата)</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден 3 уровень и выше</li></ul></div><div class="vz" data-v="D-8-4"><div class="vzh"><span class="code">D-8-4</span><b>Технологический стартап (балльная)</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден 3 уровень и выше</li><li class="">+10 баллов в балльной системе</li></ul></div><div class="vz" data-v="G-1"><div class="vzh"><span class="code">G-1</span><b>Родитель ребёнка на длительном пребывании</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Один из двух обязательных курсов для родителей по защите права ребёнка на образование</li></ul></div><div class="vz" data-v="F-5"><div class="vzh"><span class="code">F-5</span><b>ПМЖ</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден базовый курс 5 уровня (70 часов)</li><li class="">Или сдан итоговый тест с 60+ баллами</li><li class="">С 85+ баллами можно сдать итоговый тест без занятий (только PBT)</li></ul></div><div class="vz" data-v="NAT"><div class="vzh"><span class="code">NAT</span><b>Натурализация</b><span class="need cm">Нужен уровень</span></div><ul><li class="">Пройден весь 5 уровень (базовый 70 + продвинутый 30 = 100 часов)</li><li class="">Сдан итоговый тест для натурализации (можно CBT)</li><li class="">Сдача освобождает от собеседования</li></ul></div></div>
   </section>
 
+  <section class="panel" id="tab-3" role="tabpanel" aria-labelledby="tabbtn-3" data-panel="3" hidden>
   <section class="card"><h2><span class="n">3</span>Четыре частые путаницы</h2><details><summary>У меня 81 балл — получу ли я 30 баллов для F-2-7?</summary><p>Нет. F-2-7 не принимает баллы, только пройденный уровень. Если не ходить на занятия — 0 баллов. 81 балл означает лишь 5 уровень.</p></details><details><summary>Что даёт сдача промежуточного теста?</summary><p>4 уровень считается пройденным: 120 баллов за корейский для E-7-4, 15 баллов для F-2-7, +15 для D-10-1.</p></details><details><summary>А если только сдать тест и не учиться?</summary><p>Подойдёт для виз, принимающих балл (F-4 · F-2-R · F-2-99). Для F-2-7 · F-6 · D-2 · D-8-4 · E-7-4 без записи о пройденном уровне не засчитают.</p></details><details><summary>Баллу больше 2 лет — что делать?</summary><p>Нужно сдавать заново. Пройденный уровень срока не имеет.</p></details></section>
 
   <section class="card"><h2><span class="n">4</span>Сбор и регистрация</h2>
@@ -160,6 +183,7 @@ footer b{color:#334155}
   </section>
 
   <section class="card"><h2><span class="n">5</span>На что обратить внимание</h2><ul class="ticks"><li>F-2-7 не принимает баллы предварительного теста. Нужна запись о пройденном уровне.</li><li>Сдача промежуточного = 4 уровень пройден. Для E-7-4 с максимумом баллов нужен 4 уровень (или 81+).</li><li>Итоговый тест для ПМЖ проводится только на бумаге (PBT), CBT здесь не подходит.</li><li>Для натурализации нужен весь 5 уровень (70 + 30 = 100 часов); итоговый тест можно сдавать CBT.</li><li>Требование F-4 повысится до 2 уровня в 2027 и 3 уровня в 2029.</li><li>Пройденные уровни не истекают, но балл через 2 года нужно получать заново.</li></ul></section>
+  </section>
 </main>
 <section class="promo"><a href="https://m.me/61596826095438" target="_blank" rel="noopener">
   <span class="pt">Узнайте в Messenger, какие баллы и уровни нужны вашей визе</span>
@@ -167,6 +191,35 @@ footer b{color:#334155}
 </a></section>
 <footer><b>Законы и иммиграция Кореи · 10 языков</b><br>Источник: уведомление Министерства юстиции и руководство Hi Korea за ноябрь 2026 года.</footer>
 <script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs .tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var bar=document.querySelector('.tabs');
+  function show(id){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i].getAttribute('data-tab')===id;
+      tabs[i].classList.toggle('on',on);
+      tabs[i].setAttribute('aria-selected',on?'true':'false');
+      tabs[i].tabIndex=on?0:-1;
+    }
+    for(var j=0;j<panels.length;j++){
+      var vis=panels[j].getAttribute('data-panel')===id;
+      panels[j].hidden=!vis;
+    }
+    if(bar&&bar.getBoundingClientRect().top<0){window.scrollTo(0,bar.getBoundingClientRect().top+window.pageYOffset-6);}
+  }
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click',function(){show(this.getAttribute('data-tab'));});
+    tabs[i].addEventListener('keydown',function(e){
+      var k=e.key,idx=tabs.indexOf(this),next=null;
+      if(k==='ArrowRight'||k==='ArrowDown'){next=tabs[(idx+1)%tabs.length];}
+      else if(k==='ArrowLeft'||k==='ArrowUp'){next=tabs[(idx-1+tabs.length)%tabs.length];}
+      else if(k==='Home'){next=tabs[0];}
+      else if(k==='End'){next=tabs[tabs.length-1];}
+      if(next){e.preventDefault();next.focus();show(next.getAttribute('data-tab'));}
+    });
+  }
+})();
 (function(){
   var btns=document.querySelectorAll('.filters button');
   var cards=document.querySelectorAll('.vz');
